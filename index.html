@@ -1,837 +1,707 @@
 <!DOCTYPE html>
-<!-- saved from url=(0044)https://fengying-mortgage-5-cppy.vercel.app/ -->
-<html lang="zh-TW"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>青安 3.0 資格試算與房貸負擔全方位評估系統</title>
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --primary-light: #eff6ff;
-            --accent: #0284c7;
-            --success: #16a34a;
-            --success-bg: #f0fdf4;
-            --success-border: #bbf7d0;
-            --error: #dc2626;
-            --error-bg: #fef2f2;
-            --error-border: #fecaca;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --bg-body: #f8fafc;
-            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
-            --radius-lg: 16px;
-            --radius-md: 10px;
-        }
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>房貸試算｜新青安與一般房貸</title>
+<style>
+  :root{
+    --navy:#22364d; --navy-2:#2f4a67; --teal:#0f766e; --teal-bg:#ecfdf5;
+    --sand:#f7f3ec; --sand-border:#e9e0d2; --ink:#1f2a37; --muted:#687586;
+    --border:#e3e9f0; --bg:#f3f5f8; --card:#ffffff;
+    --ok:#257a4b; --ok-bg:#f2f8f4; --ok-border:#d7eade; --bad:#a33c31; --bad-bg:#fbf4f2; --bad-border:#efdfdb;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 16px 56px;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang TC","Microsoft JhengHei",Arial,sans-serif;line-height:1.6}
+  .container{max-width:1080px;margin:0 auto;background:var(--card);border:1px solid var(--border);
+    border-radius:18px;padding:34px 40px 42px;box-shadow:0 16px 44px rgba(20,35,55,.07)}
+  .brand-logo{display:block;width:min(200px,54%);height:auto;margin:0 auto 16px;opacity:.75}
+  header{text-align:center;border-bottom:1px solid var(--border);padding-bottom:22px;margin-bottom:22px}
+  .badge{display:inline-block;background:var(--sand);color:#765b43;border:1px solid var(--sand-border);
+    padding:5px 14px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.04em;margin-bottom:12px}
+  h1{margin:0 0 8px;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.03em;color:var(--navy)}
+  header p{margin:0;color:var(--muted);font-size:.94rem}
 
-        * { box-sizing: border-box; }
+  /* Step 0: mode choice */
+  .mode-panel{background:var(--sand);border:1px solid var(--sand-border);border-radius:var(--radius);padding:20px;margin-bottom:18px}
+  .mode-panel h2{margin:0 0 4px;font-size:1.08rem;color:var(--navy)}
+  .mode-panel .mode-desc{margin:0 0 14px;color:var(--muted);font-size:.86rem}
+  .mode-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mode-option{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--border);
+    border-radius:12px;padding:16px;cursor:pointer;transition:border-color .15s,background .15s}
+  .mode-option:hover{border-color:#b7c5d4}
+  .mode-option:has(input:checked){border-color:var(--navy-2);background:#f2f6f9}
+  .mode-option input{width:18px;height:18px;margin-top:3px;accent-color:var(--navy-2);flex:0 0 auto}
+  .mode-option strong{display:block;color:var(--navy);font-size:1rem;margin-bottom:2px}
+  .mode-option span{color:var(--muted);font-size:.84rem;line-height:1.55}
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            line-height: 1.6;
-            margin: 0;
-            padding: 24px 16px;
-        }
+  .step-panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:20px;margin-bottom:15px;box-shadow:0 4px 14px rgba(30,45,60,.035)}
+  .step-heading{display:flex;align-items:center;gap:11px;padding-bottom:12px;border-bottom:1px solid #edf0f3;margin-bottom:14px}
+  .step-number{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:8px;
+    background:var(--navy-2);color:#fff;font-size:.83rem;font-weight:800}
+  .step-heading h2{margin:0;font-size:1.05rem;color:var(--navy)}
+  .step-heading p{margin:1px 0 0;font-size:.8rem;color:var(--muted)}
+  .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .form-group{display:flex;flex-direction:column;padding:15px 16px;background:#fff;border:1px solid #e7ebef;border-radius:11px;min-width:0}
+  .form-group.full-width{grid-column:1/-1}
+  .form-group:focus-within{border-color:#9aafc5;box-shadow:0 0 0 3px rgba(100,125,150,.10)}
+  .form-group.field-invalid{background:var(--bad-bg);border-color:var(--bad-border)}
+  label{font-weight:650;font-size:.91rem;color:#344256;margin-bottom:7px;line-height:1.45}
+  .hint{font-size:.78rem;color:var(--muted);margin-top:6px;line-height:1.55}
+  .hint-error{color:var(--bad);font-weight:600}
+  input[type=number],select{width:100%;min-height:47px;padding:10px 12px;border:1px solid #dce3ea;border-radius:8px;
+    font-size:1rem;color:var(--ink);background:#fff}
+  input[type=number]:focus,select:focus{outline:none;border-color:#9aafc5;box-shadow:0 0 0 3px rgba(100,125,150,.14)}
+  .radio-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:2px}
+  .radio-btn{display:flex;align-items:center;gap:8px;min-height:47px;padding:10px 12px;background:#fff;
+    border:1px solid #e1e7ed;border-radius:8px;font-size:.86rem;color:#3d4b5d;cursor:pointer;line-height:1.45;margin:0;font-weight:500}
+  .radio-btn:hover{border-color:#b7c5d4;background:#f7fafc}
+  .radio-btn:has(input:checked){border-color:#7c91a6;background:#f1f5f8;color:#263b50;font-weight:650}
+  .radio-btn input{width:16px;height:16px;accent-color:var(--navy-2);flex:0 0 auto;margin:0}
+  #grp_familyStatus .radio-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #grp_familyStatus .radio-btn{align-items:flex-start}
+  #grp_familyStatus .radio-btn input{margin-top:3px}
+  .family-note{margin-top:12px;padding:13px 15px;background:var(--sand);border:1px solid var(--sand-border);
+    border-radius:10px;color:#5d6671;font-size:.82rem;line-height:1.7}
+  .family-note p{margin:0 0 8px}.family-note p:last-child{margin:0}
+  .family-note strong{color:#344256}
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: #ffffff;
-            border-radius: var(--radius-lg);
-            padding: 36px;
-            box-shadow: var(--card-shadow);
-            border: 1px solid #f1f5f9;
-        }
-
-        .header {
-            text-align: center;
-            border-bottom: 2px dashed #f1f5f9;
-            padding-bottom: 24px;
-            margin-bottom: 32px;
-        }
-
-        .header .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--primary-light);
-            color: var(--primary);
-            padding: 6px 16px;
-            border-radius: 9999px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-            border: 1px solid #dbeafe;
-        }
-
-        .header h1 {
-            color: var(--text-main);
-            margin: 0 0 8px 0;
-            font-size: 1.85rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-        }
-
-        .header p {
-            color: var(--text-muted);
-            margin: 0;
-            font-size: 0.95rem;
-        }
-
-        .section-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            margin-bottom: 32px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            padding: 16px;
-            background: #ffffff;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-            transition: all 0.2s ease;
-        }
-
-        .form-group:focus-within {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-        }
-
-        .form-group.full-width {
-            grid-column: 1 / -1;
-            background: #f8fafc;
-        }
-
-        .field-invalid {
-            background-color: var(--error-bg) !important;
-            border-color: var(--error-border) !important;
-        }
-
-        .field-invalid input, .field-invalid select {
-            border-color: #f87171 !important;
-            background-color: #ffffff;
-        }
-
-        label {
-            font-weight: 600;
-            font-size: 0.95rem;
-            margin-bottom: 8px;
-            color: #1e293b;
-        }
-
-        .hint {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            margin-top: 6px;
-        }
-
-        .hint-error {
-            color: var(--error) !important;
-            font-weight: 600;
-        }
-
-        input[type="number"], select {
-            width: 100%;
-            padding: 10px 14px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.98rem;
-            color: var(--text-main);
-            background-color: #ffffff;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        input[type="number"]:focus, select:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-        }
-
-        .radio-options {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 10px;
-            margin-top: 6px;
-        }
-
-        .radio-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            background: #ffffff;
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            transition: all 0.2s ease;
-            user-select: none;
-        }
-
-        .radio-btn:hover {
-            border-color: var(--primary);
-            background: #f0f7ff;
-        }
-
-        .radio-btn input[type="radio"] {
-            accent-color: var(--primary);
-            width: 16px;
-            height: 16px;
-            margin: 0;
-        }
-
-        #resultContainer {
-            margin-top: 32px;
-        }
-
-        .result-status-card {
-            padding: 20px 24px;
-            border-radius: var(--radius-md);
-            margin-bottom: 28px;
-            transition: all 0.3s ease;
-        }
-
-        .status-pass {
-            background-color: var(--success-bg);
-            border: 1px solid var(--success-border);
-            color: var(--success);
-        }
-
-        .status-fail {
-            background-color: var(--error-bg);
-            border: 1px solid var(--error-border);
-            color: var(--error);
-        }
-
-        .status-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .summary-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-            margin-bottom: 28px;
-        }
-
-        .card {
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 20px 16px;
-            text-align: center;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-        }
-
-        .card-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-            font-weight: 500;
-        }
-
-        .card-value {
-            font-size: 1.6rem;
-            font-weight: 800;
-            color: var(--primary);
-        }
-
-        .card-subtext {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
-
-        .table-responsive {
-            overflow-x: auto;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-            margin-top: 12px;
-        }
-
-        table.amortization-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.92rem;
-            background: #ffffff;
-        }
-
-        table.amortization-table th, table.amortization-table td {
-            padding: 14px 16px;
-            text-align: center;
-            border-bottom: 1px solid var(--border);
-        }
-
-        table.amortization-table th {
-            background-color: #f8fafc;
-            color: #334155;
-            font-weight: 700;
-        }
-
-        table.amortization-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        /* 比較利率輸入區 */
-        .comparison-control-box {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 18px 20px;
-            margin-top: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .comparison-input-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .comparison-input-group input {
-            width: 110px;
-            font-weight: 700;
-            font-size: 1.05rem;
-            text-align: center;
-            color: var(--primary-dark);
-        }
-
-        .highlight-savings {
-            background: var(--success-bg);
-            border: 1px dashed var(--success);
-            padding: 20px;
-            border-radius: var(--radius-md);
-            margin-top: 16px;
-            text-align: center;
-            color: #14532d;
-        }
-
-        @media (max-width: 640px) {
-            .container { padding: 20px 16px; }
-            .header h1 { font-size: 1.45rem; }
-            .form-grid { grid-template-columns: 1fr; }
-            .comparison-control-box { flex-direction: column; align-items: stretch; }
-            .comparison-input-group { justify-content: space-between; }
-        }
-
-        /* 手機相容的頁面內資格警示視窗 */
-        .validation-modal-backdrop {
-            position: fixed; inset: 0; z-index: 99999; display: none;
-            align-items: center; justify-content: center; padding: 20px;
-            background: rgba(15, 23, 42, .62);
-        }
-        .validation-modal-backdrop.is-visible { display: flex; }
-        .validation-modal { width: min(100%, 420px); background: #fff; border-radius: 16px;
-            padding: 24px; box-shadow: 0 20px 60px rgba(0,0,0,.28); text-align: center; }
-        .validation-modal h2 { margin: 0 0 12px; color: #dc2626; font-size: 1.25rem; }
-        .validation-modal p { margin: 0 0 20px; color: #334155; line-height: 1.7; }
-        .validation-modal button { width: 100%; min-height: 46px; border: 0; border-radius: 10px;
-            background: #dc2626; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; }
-        .validation-live { margin-top: 8px; padding: 10px 12px; border-radius: 8px;
-            color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; font-weight: 700; display: none; }
-        .validation-live.is-visible { display: block; }
-    </style>
+  .result-heading{margin-top:28px;padding:22px 20px 14px;background:#f5f7f9;border:1px solid var(--border);border-radius:13px 13px 0 0}
+  .result-kicker{font-size:.72rem;color:var(--muted);font-weight:750;letter-spacing:.12em}
+  .result-heading h2{margin:3px 0 1px;font-size:1.35rem;color:var(--navy)}
+  .result-heading p{margin:0;color:var(--muted);font-size:.84rem}
+  #resultContainer{padding:16px 20px 20px;border:1px solid var(--border);border-top:0;border-radius:0 0 13px 13px;background:#fff}
+  .status-card{padding:17px 20px;border-radius:12px;margin-bottom:18px;border:1px solid}
+  .status-pass{background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok)}
+  .status-fail{background:var(--bad-bg);border-color:var(--bad-border);color:var(--bad)}
+  .status-info{background:#f2f6f9;border-color:#dce5ec;color:var(--navy-2)}
+  .status-title{font-size:1.03rem;font-weight:700}
+  .status-card ul{margin:8px 0 0;padding-left:20px;font-size:.9rem}
+  .section-title{font-size:1rem;font-weight:700;color:#344256;margin:24px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+  .summary-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .card{border:1px solid var(--border);border-radius:12px;padding:17px;background:#fff;text-align:center;
+    min-height:112px;display:flex;flex-direction:column;justify-content:center}
+  .card-primary{background:#f2f6f9;border-color:#dce5ec}
+  .card-label{font-size:.85rem;color:#526174;font-weight:700;margin-bottom:6px}
+  .card-value{font-size:1.45rem;font-weight:800;color:var(--navy-2)}
+  .card-primary .card-value{color:var(--navy);font-size:1.6rem}
+  .card-subtext{font-size:.78rem;color:var(--muted);margin-top:4px;line-height:1.5}
+  .table-responsive{overflow-x:auto;border:1px solid var(--border);border-radius:11px}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff}
+  th,td{padding:13px 14px;text-align:center;border-bottom:1px solid var(--border)}
+  th{background:#f4f6f8;color:#4a596b;font-weight:700;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .monthly-wrap{max-height:560px;overflow:auto;border:1px solid var(--border);border-radius:11px;margin-top:12px}
+  table.monthly{min-width:760px;font-size:.85rem}
+  table.monthly.wide{min-width:1020px}
+  table.monthly th{position:sticky;top:0;z-index:1}
+  table.monthly th,table.monthly td{padding:8px 10px;text-align:right;white-space:nowrap}
+  table.monthly th:first-child,table.monthly td:first-child{text-align:center}
+  table.monthly td.total{font-weight:750;color:var(--navy)}
+  table.monthly tr.grace-row td{background:var(--sand)}
+  table.monthly tfoot td{font-weight:800;background:#f4f6f8;color:#344256;border-top:2px solid #dce3ea}
+  .footnote{font-size:.78rem;color:var(--muted);margin-top:14px;line-height:1.8}
+  .footnote a{color:var(--navy-2)}
+  [hidden]{display:none!important}
+  @media(max-width:700px){
+    body{padding:10px 8px 32px}
+    .container{padding:22px 14px 28px;border-radius:14px}
+    .mode-options{grid-template-columns:1fr}
+    .mode-panel,.step-panel{padding:14px}
+    .form-grid{grid-template-columns:1fr;gap:9px}
+    .form-group{padding:13px}
+    .form-group.full-width{grid-column:auto}
+    .radio-options,#grp_familyStatus .radio-options{grid-template-columns:1fr}
+    .summary-cards{grid-template-columns:1fr 1fr;gap:8px}
+    .card{padding:12px;min-height:100px}
+    .card-value{font-size:1.2rem}.card-primary .card-value{font-size:1.4rem}
+    .result-heading{padding:17px 13px 12px}
+    #resultContainer{padding:13px}
+  }
+  @media(max-width:390px){.summary-cards{grid-template-columns:1fr}}
+  @media print{body{background:#fff;padding:0}.container{box-shadow:none;border:none}.monthly-wrap{max-height:none;overflow:visible}}
+</style>
 </head>
 <body>
-
 <div class="container">
-    <div class="header">
-        <span class="badge">✦ 2026 青安 3.0 最新標準</span>
-        <h1>蔣俊彥地政士-房貸試算系統</h1>
-        <p>請輸入您的核貸條件，系統將實時核算資格並生成還款試算表</p>
+  <header>
+    <img class="brand-logo" src="data:image/webp;base64,UklGRuxCAABXRUJQVlA4WAoAAAAwAAAALgMAkwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIQDEAAA3wn21z30a2tmEiaK4IzInAnAS22BGYTmBLikB2BLQikBXBjwgsRdBUBIuKYOgIhh3BOgqouqsKpL32of1PREiUbLduG1aKHVdWABBvXP1AmPZfWdZhEcoSktKF4XMYunCP/jf1tfVjVZvoqUP5UJb10N+6/z+4tKifar8VV4913V3P/f8DfNJYP7FFuEVTnC/3/duu6JPcuWLzVJ73w72+TtqsOLXZP9gMp+M9eeVL6TbVhCQv69P7eGd/104dEJer+Oae/m4OrYlNenMnr5XaNACdxZtmfxf/c29Ps7L31/7u/a3d3LjotnfLL80kcWur2XHysny9Yw9MK/OnCpbzGsZeGHUVHkpCerq/dLi+3Q3XDCOQj6qxv/Y9Bgqkv/I5DENdPVa+YNg2z8Nd+jLfp/3lPDgCXX/rh2bRFI5gedie77Fta3+y5vlkz8oeZ8g7X8/Vkj4we4DD9f1euzyRx26Ax71KuuPPnM71xgwF3RXrOzPk2XyPIXf6dt4PLV1uZGzzc7wnnwtrnNq6egN2u+5Wm8LY7Xse78in0eJejXaVoXx6P21ezMfd+LRZW7YumpXkQ/1dHjODTpT/d4XmmRtX45c9bdXPK2Zlgtusi0Mxt0NOZEWTEDAg/cHUmIXDvp8FEOP6DRwm57i5fPHpAdAPqZIzmv19VOdLN+mG9K729OA6TXEpd//MaObtynjMBe+AIKO/pGPIOAR+pErQIPuwGbcZDd3aQmHGPgskKxCocEiZ/KVL4+qnpouD7akm1LMSo1in44wcUGiequ7a9VP11ArC6ZsdbtOO1A9znPP41GTpryN9aDum5kawYlC6nFr49K923J9HDfAQQt2W2+OE71qhi4T8nsoUHWEgIp0mV+bEwqKqyvVxIusCWcPPr98jlg5a7gszqXpRu7AqdjtcNCGE5cm4T8tE02Zr3sWlSRLTeECTsW8PlSUlmS5eCoWuwJLqU+cjXW5v4r7pLh2ifSWec2j2724vYt88qQAfrsNmiiKl/RrZ/xwqjMk1JneybsRAJgNaCwHK51uE9/FldFBDivqhKsWmKzLgRk/2K1KfvrNiCCzbOQv3JWzpeWlozTWLGUTMyb084z/lD3+B3dlIApaXgVM1ZLM2GZU+CnmsJ/Fxn7OWM0ha5nDLyfORKei3Woqwi0asrWcJAj9EpVbrM/vXUPNLGVGLsoAF2Vpxa0KrDhaVe55wb0zxcYSMCX8xZkpGhOw+FHO5gpXA1SK+id1bhR88hgo6Tjb8ddori9oikN5a7kZhjE4ueFKUr6CZ9ve7AVVNeE6UM+IcQ2axPKjKTa54q8iy/rCyZkqMmP5IvXtL4Q8oU2+LpylG2jiojvVCN16gPyb725nwABn2BNnKo8ekZYQ+kb/XeT1lswDLdqLyrkUEirV0FVFG2oGAV+pZ7xLO1TnssmzXrf1afdWsG1dIFzdd7jYt58AiYRo24Z8BesLyvqWucFxnvO5VN4GtpiMKB7XBz1t6ZseLR9oxtdcYWYQnXAGZAQng+Pp+X+QO0oxH0GMBp2hEy2aIcfd+GZN+ln5z7/1RGrulPzNnRtMUFqZ4koL41D9+//h2evKp8bkdQimD0TRKjbJ/SwaJIsHnUb+D4QS+z5C7bUKILSslgUwqvs5RT8BDlPLrL32CV8PJwdr/djdDUNJgJstc4JtjxlzbVrLRh4L4MOGGyag405VBa0typ4YdfU1pjaOksvV8Hdb0CxPlTr8OltOhD48hZUY0aYPNVxGQ8xyqqXzRclfr4xDr8gRCv3HzpX6DbEJ8IW9iKAXfZsCJrtvTj0i/4hZsmWnUrOPFSCilgozB/MrTkQwtMum5+lu3i2mB2a92N0GT1IV8Z3Ii4k5bZOPiTtdMhyGKf+EfUm1FiwUKXXy9oNRYWHDx/sVW8tWyyzSLxQUrVe3yveJrkHKz7IIXLIqCsNZYlvzBnLD3v/uRpe1/WXLc1L67DoZxcgUcvNRc11aWErAAbXyyg4XHDAHD1NiBXpo69bBkFVNEfxWhbfZJTjWFYZDjALdcrGQWcDt+K72Cl0DDqEm8khyyfs9gtJg4sUKD5Rig+ZlSeRe1a0thCvpdbLbm0uz+99jbtgg7BsC/tBW3x2Cye+D0c8RJhuOEWn/c2AqelGQgmEAQ1vl7DPSgISoG8ioUylS8wz4OzXMSfkDbW3ig5uE38m4ZQkNo2wly3hn/bp/10/zT3toWGmOhy9zRrqNlyKOKqbnQL1Z1Szv4cwRDHZkQeArTk0vB124NA4NLybG1GS0dworvtobYURAnTrI/eUmIbBv3h/MEdIfx2aOYypeMeXLHUg4OidysNE1Bw86vuKQnKfE7JrVd4ZeDYTz+hRoE0+EiQNi18EAZrNTy/Q6cLHWH6ZEgABB2nopt836iCbq6zIWZ9BXLkkUn5cyCOAE5Y9WorcOpyoJKerxOehuJXc2hv7CPkxojt0coBtAZszTbv/KC76S4l1mz55QsATVkJTnMnJPs5+iCYK5hcJuIIrvGGwIH0YhwsyJ3YVNKS7fqAyAk5yHHHIPRxJ6Yy6cpECiNAI6mWYRrh85MB86sWhF+pHmdnUpiKYl4v7bnRNBfAcMx2aDNhemTZ/q8KVxsG/4eQDgqVK1ELqIY82EllOov2+ICHD6htBY/2fc0kDB4pzSpVSlcVSfEmDmBgA98sTKklpF9bksdguaiiBcxGQ5wyuoFlyCMFNmbmacYLQ3AZDR4PAvYBiJ7jxqBTv1Qm+y2RxE+VKCQ0/9YSiKew+H6iKcDWj7sTnzBsCdJomvyxIXSfvOkHQipoTgDpyy4AMsHZdAMH0GxdIJciwoQ7FPFAtZefY+NhKixvsN5cthH1CfZ2/aqf635i8HWQXJ+J2vsxGe+A8v40mr6Tx3EWcRmwFWDY7HWuzI4IKqCuQtqsyzlCQND+kJ1F0Bq4ExTmMs3MGOhRP+b/Oc94KlHRQH7aFg6n4oUr7NGs1AZ/rMtfbi0znti7Ij7ARrF59aSWzE78gTsjM4G+n5t756N/w+QBCKImGZs0pBFBKVY7g7VkqUbsMlSvq6/upKzGeJ/i0PkMgJ6XO8K/sSI0LEPoAbz3Wnpz1F7M3M4lHrY04M0vkMvy3aqq5jgRbaXZCj14fJMxMiqLT4VoAAHRB1GZQzPw4bd7Y2VGdHScnTmJejMEGlzBW2P6OZQ0bRZafyPWVoDaP2LtAGbPk8O3uZ26PkWGaWoAEkGItPbbl5C2HZSEgXoKc+4AJziM336znR4TaLCR4aPZvMiAMs+Db3ApofsccJ6TXqn2xAO45aVRdDOHpvnYTi16NRQGDjbFPfbopD9/IN6F8yZJIWGqp0xQ+eD21lo1zT/YwqEcu6cm3fLXE5OhPSczK2t2w/ZNe2knWz7j74L66UmpHyFjBGxG4VgepRByaU9bQw7bi6dAAnJDJzCnPvAlDal5rdzOm6FQg5YdilhiknUedZ9PBJfIVQlucFDKNrAAOQAcxNCddie3ytDSi12DTs52JbV+awzZOimSZ7QYAOe/NckTdevncTJIAlDg2zAGT2Cr+vY8piFaVkXSW247smce/65NCiF88YRhITkd9oTUD7PwSS9n/CF2r08TTZ4fY8T7lShpS21DAspAjGY94maEqAm5OF7eP3pePRklimPzCUVDQagEaNOCxLNOSe1qYBerQ2BJWuYmjyVRbsFWtu5ogw3aS5RtnY1DJWj0GPDYDbT4xm5Z8bUvMoUPA37Hst4iO0CsIW2cR2aviUHAU2kGyfa+x/PbHuQztWbotty6ypMPo5N4o0+PoI6xLR29XrmGd6DlPLyeeKqxbsBJ2k4fBOPzGR0uxElgt2ZiQCoDRlh0wUkLdbAMh+peqViif95nJxq0tyr6MCDQowQ5R/rCAU2U7+qzdvIVvLeA1kB6oOQCWQ5ZM9YGYxkKCNQgcs8o7AgjgPgqYGIcDXNxhPfQC4GqZn0ABNKCSlXBumK+FVWVMwcwgGlv5oeaumwpha5uqzWCpFtFinvf5N/TPsMY2OAOTiZBz4SJicKpJwZtQVG6kR0QqVVehJaLXSiq3IcLJ5TMqMYXyYV5BkL5rOqQUhNOD/ZNmg2ltPcvIOgDjFxFfby81Aj06Y/a0xIHzwp0xfuwo1659SVtHy3dmvORmobNctVdzXBVObxKru5/k3juRG7zNApBNZCKBT/IXvGilin0pjfDTUCRd32tnzuzy/M+ZA8UYfRGLxMLTpEKZIpAaRhl4C68jNVPbPTmNbVqzKl9EnWUiaT/l6XSWyrhbWCZOq3aEJ37Zz/lR0dO8FdShkUxIBKSg6rObXlRer6bDY93jOuSu0lt+xA1OImxiyq2/IWGU3JHH3/D2vDBOaxBfRIF2qaIOz6ujNVrHNaCCFI73RbMrCXJSVFst+I5OXy8lBdjSMZu/opBk4TClDmmRsEi0kXY8Xsqj2WGEfhOMfZNoSDVLawXmxzLllGcoSvhGXD37X9zHIXyk6VlE83LfFnaVQKcJ7OF0XiWfEp2t78boeRTD49SXIZTxufF0mdTu0QIHyo0y8f8YsoRrPmj5Di5d1SsYo+gcPHSP2mHYDDWVulhRDOtWp8+/NHNcGSJYHy99LsM0fvyW7Ifz7I1PfvfA8GKPTBG1kpIm/kpZ9A6tJraHh1Sc1rCOdtrb15z6i/XKpJQ0T2o4Eho15rPuGYb8jjGNkirHTrPyT+GE9erEcOtfrsKSwJSz+uFC9iHPrrZlEpotyFzcv5cgaEPL0AqnbF2r4h2p4pzRPaA/Zfr6STIBnzTjLVJKEL9DqrWqz7er8D1bOMR82apgPO0dhMthxjS1gZY7CMRnQt0xsTBi2HUZkpgz+0qzPYg/Lp2VCw4uyJf1j82psVmOOPXb/a0O3Qw1Htg/1LH2rWmXmorF7E0JTQQwxwYTUrWZ6q86kXujRS0AM7Sfn3BFlKLRFJuWou6Whm0ETTqA+Vdghp9PNe+iTJ1nFUIjiPla5pCwxBIl99bKTn+4OMmIVk9mYjxZwVpZLxFFuWCeGCBm0mvcAKT9GAt4OuR4/dLTV/615HuMExC1BZYIgsxYvYi6wDu10KVmxfy7j7MuBH0iUo8x/yGjLBoydTfHhBz/epxmU7m/XgDzHMqxSXEjtQaETb+6V6JUuL4aIJkPJORro8s0nyOgi+xq/41QpUFy9DCqoTDU5OiQl/8vW3ZUlXbK4IweMpecdbNP+wKwYCERGUnrVPzVCIJF3yeVjy4zDJePQ1ubjS5oNoPBoTCBMMICHPwrqWCTDHOfHNFV6WjacpxiPrFVmL/1S8SL1gjsRxuJzXbMxF86rUuBfKdv1Kv8yufYyXDC3bXSxYLYLs9v1mVegd+6hX0uTl5MG9lAicFwPt/pat4lu+8IyKsGJ2+oUDl/52khv9jxYDxO7tD16c3DvJHHYddiVrXOO4mDZYOTzVqsVt1w+VwXEkzmqUc3k7lc5mX5XpI0tyJXxiTWkWqg9u39LKYyUJ2tn/ZoMLekyDo2eoG2jozJArzsIUcF613/MKXcqWPqNiTiai2T5sNqbIrshW+lvb5uV5BEFtLJ5GShhMHgoFrIeb+oiM7LygdgJPDWWi+HNXxfzCvrgzuqXwaoN94aZdrpeU95u7cBP1G0Q5Lr1hXN/sDwxC1vpkivO0KOBlnm5CDAPm805BqRIahqU/287qwOvC1+3HhtJqDEWvIgyxW6lb02EYqJGJ49XwGANPakuUZ7RK7Hx73lVrr4jf0LDD1gc8sg5FtosTJs1s7pGgHAs3pDg8NSnWk2zlRJWTvvk7XUqi4Mng5lBeOhjXfp/0na81lwYmxYdlKscbkEpkH8aMHgZPjVBxfiO0RV4IH/KMokBScTnIZi/dc+HWjwsGAKjwcnZ9satpXJxJ1f5yqusy7zoSxhftMUDR0mzjO/6x81CH/fJkC3quTFe663tZhOfiXgnXbPrYVnQL4695hslerQUqOdaPTYX0jw/A+Thua5mhK0LnZBoLLYF+G7sMjWf7J6OAHyYQnVeWUmgpAOoqxAVYPQL/kydl1gL+SuSrR/LQM/zhS33lXB514gC+EnbnnEutaBy4zFZRMFK3ScKq94fcsCwJxfskO5XS/3YVQtPSnM/2Q7twiq/9IaVnq1aMFYynQepSEuP8UwX6NRaxXghbziswauQy8qv3bG3f8k9j2cBYm8jE2K+C+j1VyyJlmmnWBnzK2BOuez6sHaYWim2spI1DgIN3lqpmH8kcMaHyUY5I40K7WhiNoygGvkWs19Xv6lAe8FXGXO0hVwjPFwjz4558/ZsumxVAH37tOjn3WZbS6dKINwd+8KnJA1cyh9ks4MCSOoPzfLVgBgpjJo4jmZ2WP3RAUPbw5Kg39bGStM1ohu4mpZChacekI8bNwIx2U9P8XEikLLsLFTHiS20Z2mbdG1/QsP6L489dkdn0Xts11o0H1/a3nkQoPmF4AvQAAjXz7Uukre8+9mATNX8+DiXTXuW9vtHvuFrRPudqWiKee2CpuZbKD+GCcNbP3W31SKaf+uydAyEBMbws6XlqBro7/9JqU1SHy5vhxRKiXNNUJH3ymJMrgvWBApnMi5ZDIzEc7r37zavOcbyNfIAtMQlPlV7iua8pVZq0JJlegDa4kLC+oKg0HrtvaVmf65gPJ2BZNlzuhf0XD90R6wM/4fMMcs5S037U1XA6myIQdatNqtWOrwML46fVpmhXhL7XOigPWBJWj8+oToYi4+zP9LzMrHYOsiHMc8tsjdrr4DXP3v2lQjQtj4Ak2RXWsCUafjn6GBIHlD/F7VNWLiUhf5n/ms9F0lu2c/YE/o3nBZHJluneYA5yHqUB6s65GWiEodJirALj/eMwhWnW+2nzUh6i1Sr/McWFyZhhn0f8gSaEI6q5qErh4rxSIGaxwrfYBBfuWWq4E04m9UzBnDe7zZeViryB6XRhI7SOJp0NyCYw8m5B6GjvhpwIe1RDm1l8n6dU0jMlRZrOpWJf6JkAPvPi294tirvroMj/w6D6otEqFELMGVkEsT4Psj3iuKOmtbhQuByFuh9fNqtdt+VvOMQkz67pvliZK7PuQFPKQlT4lbjSHv66wRrFI5hIieEgaIGhPLEk2jIn4LwmSmxdQJQiSCngRBH9X54+RtIkalTkctc8dyeAKbxYmYh/pyfCCloxBS8FFyzXyT/tMzHdFi3P0NCOOpcsNoH7Y/x3l96GZjXUVZTSAU03CxrBocUFq+VbG9+gHxkvlEM9rOqCkhcuoG6YQA2SkTMvZMBhUmWBZoyOvZOLEcGaFL5Pkj6h7Nk4kvVoC9fDsr8aKx27apBhis0SWdRX+gEK6wQrUxZvUKYsxEYL5SHmb7y65FuIGZg/k/Mon3+lNEUTCDUI2P+pekCPmXikcxh5h4lgtm7HdCGVAG/q5bHt91LZsi2Wyok+ksVJUQwXk4xpQVBJ6M+/SnkkLXMDoGODTBgBh4wq39cwQeT3eH4QM0rDyMuCtqOwZWdAQrtrmjbmWTVIBbgRVFDbjvMKRlkeAYAphwDl/W2jhfIQVXRyg3qX6shopQYvh1vVRRGzRs3QzR0sSXdKpEJ/JJdpAD2YPdY1PBaheNu9ntOZIZBT4gcnzMPqY1fGCVI+lIwUnc3xCG/NhU01XuYlOhaEOUDQold63kDsUxbfj4xAVMDW70urK1KbczV01ucEAJ+nLo9vWVF30zXNzYOEPX2FBM6aEZO9ia2FAYDboI3IPmpFQqrbXsGUQAnTLkVRMToImqhbthKbLCnjW7dd2USleGouryNVUzy6jGHsSZ3tpxrKWWwAadWpeNkdivO1GxR5uF8NCwiX+tm8Psic14CwtVgJpIj2zIGuHq5Em9OtmAcoPdEAjfu97ajOcBQMaI5YwyUceHfTj0kRgoBFKnxQY74LFxC+AarfRWPnh1uQBiPLUAQK12tzChoCPtdekIv0d9qlRm6FJUCO05nBn0gBgO7Ktatf/vclaxiq7ZJkvSa+X9Q7m/KgwMs84xWImquHy1YUSbAJqfZ/V1bE8QEATX70kQ8gFiV/piSWDdctKT5LwQMhzIEMqqow+S9dHVEfiOMHv4Urc6GawNTY2NAUFEqPaA/qS9Pi1W72MlLusOEzE7jTkCb6OTNYEMiCP3vk2VI7K5WInvaXli6oui5KzX6qY1Nxe0wKUVD701pYeBJtgL8BIo2AArCXLMHG5cGb4VfWZwM6oszArAonhmnFT0aXMbPQkLuGPhDHD35bh7YxMdrbM1YmTpDVams0KIq0MgcQzlV05ypRNRfvSBOFqg2fPyq1g4tq4jwDLF8Mwas2DEL4xZPJ+bldA/4oL8VSrd6R6zf4QvyDF4BjP3x2BGiEWxexZ7rH+jxqv8bMWgGZ+xAWmtRjJJMe3TrjkA1Wy/SaxcWeMlIriszQXmPKLfHlGppD4JrnZ/Kw7T4+Y7p0I9M7p55UT+ZF6jmfrkujnsY0EeaHCYfSD2P04gqBwoKml4GxSQkCCsui/pgu03hGED3VFlfnPY/5hrIUqAPqlyXNgP+njz0RwlOJyKbrYWVjst0WeGG9VWEr2ngE5P0PXXOXe69qgm6Agi//Ei94Y2rnCRrcCHdmd6tSdbUTbdLkpgG33pi34pE7FVO4XdtKJztJResVMiRf0fXU+EJUTsVbwpaZ+vpjxBqZYDTAVgx+NHn9+tHwfyLbEy03QDZ4msAYYMZbP0phs2hSRKgCyPFRl0VF78m5HQAR2od2ccr97f3qAOGzxNayBahpo5ojqIyw4GH2nKHiztbCQMgG3fioCaVMdlGEGz6QqeSoZ0zTLT2CW6s74BoSUgxtVDa/q7jqGiJmDFij0N/Gno/8hOIvkFdKLEM7qn+ksYomH1sbQZGkgZpSRvPHqlBzXqxv8MXeCxRJBlTHTYHfNGcax81xiSansRNnmAg5/SuhZaFh6IgvpOkI/CLVWCvtjbsVwTOInmHiRcqh9aaMmZDpFHCqQ6U/EzOtCBbqlMKg7NxzfSZLKjeZefooYl7jt+LqsagodYcn9oUic8xAPk2FfaFdBb3m8fcK7FO7r5AEw95oBvwcTh+VFsxPsz1k9SgdxjgMqBAXgPqMSSh2VmCAhrCuZRL8D4gvGpUetWG3WBmpKIXXp2d7xMWefDHByaGIaYfW9NbBmzdbs1UJoAp0P5BB2X0OPVKagAkWCgiCLu7SApsDPCNxkTPEEP7uLY/KUn96hr1drcsCUIYGYBHWxnX6YKPIetLX3Lv8Zq+3smJvIawSuJ7kQAdSFNVStEEX3C0Q7hNhCFw++Upso96eEfWgBzyFb62p+nizpZkuwWhS9vVMYKGdXwcYQNjkY0LYrniuBN0hVIvog4DMEyTfuHCckbBOr6AzgV4BekvtsrDZdcwdcF7zoi6CpXOdIMeHR8DTrIl2eLpkEpTgyMTgVlO6wdEcWlzRKL8eZGUEXTG6g7PpZ4G9uJZwlsbUiAsEaKAmp4GEix+jyaCnILSaXDGllNYq0In8EimX34SkswD5N40dGbD6FN9gckhwysH7Lk73AOLMFIrZ+A6x3Wrj6kz8GSwZ/A6fOGBCvbKkw7aZU+RoTiel7Fw14YxUR3L8K0ATE4JnWwWkqW7kjUd4Aj8ptgvODG5TiTjWMhfmCdamMred6ZyYah/mTJS7YQYiszWvVCgLNsAcVZowMr2wgcDt0mb0aWAXdz3N7SxGpUIKMuOzlbjplvFWpfRPhToZdCk1go0fEgGS4nrXyDR2+tkNJHN+WQeYPEMumTxpcoIAuTgNtgCn0dyb0aParjwzLCXiOJbEARkb3ML95TIa2//k9GuvH7whn+8lGbWfJwCaMXTMMHCbWJEQbGWHCVCYWisAd2PrJN0m+T+kfPUTuWmPsPwVGBgs7HCs1ooEwrHOoG+r2XNmtcjUcgL7CnNxrlQ3ikicgBOyZZjFGzEjMNwIossmdchcWbBUuscswxjvD7JCA2JBR8X7f2jO0bnD15ZqM8cEzLJTCaKfNzdRH5rAwO1mWalqxdxjW1CxoXhdBVZBQPfJVBqOzbqirIofjGnROiFMBpfQ5zmjglOmLt5ZSHrdvKT0fpbL47gncKJC3jWgVyrE/leROgPQlkGYvjD3aAjWH1FTLFE/nnlqWO1CY1mFPJDRyIR1ubqw7mmO0qU15+ggy2+GTG4TWJxP6gQFEmFV5CbDcO3thKbBa72oyJWp5FyWz5Bfzs14C8NAbds5NYD78XfPK5gp63rma6D0oSfrdgk9/rVe5HwmTyzFWrtg+yq1g23F60dxflW4qvr+k4+HzE2vnwZaXg8G4JMSv8AlxmGMYjeUpAETMi5Okk+B8v7whAHc95OjNU63JRSU19BncNTCkQFHidyavfRRrFjJPkDSTWi8b2UYD319cTm65E97N6uVKZfqx/42gdc5fo596vFo1a1KCIGf3E5ibaPFO9f1LQdtNqcojDiHcorg52/luGKBgUHaZrstD19D5Sz+qfuesCuO8vmLCUxziNPFd5uryRSQbaqdQd0pMbGELAWzb10gnZtCtmm2K5gwm7NwqIi3O+M/w4vyw5qoOsw4IQn/5vZeiyDjMEMe/KxzAhwY7ojLaoNKc02akVKyWaAsCECHgBEApaeaMgfnWkBmlr4azybvoj+AsWn5Jxg4TQv7b5T81vbjHnm6hjEKmMEw/+TwH18PIiV/Mu4Zp6e4xWE04/vlsoWsQfmPUe1WCGDPSpqcKYlLyR89NOFYAPXKRta239WnbO6fL9qvxhcCNwqyppiiRWAqHB3bfuhX3kcvVMOWPjLfiBBV4zQuzQJZy43/IXXEJimF5J9s376b/o7giNqvVshLJWIUjW4t4/j4hxzmdcBAAGNJpb7eW4+NFbLzTHBZHqQamchxMlascTCsSv4HLBke/szY3tZ+nO6YywrfXamIJoDBO4iXS4/XktnWwJ9DIeSgwQhbGLCM3b6Vxt54F/2hGFZztFJ3Exb3sc5qSjv4iIwVn7RRYUf3xuWbfoqwFbHcxmso4eOB7PBsPyyfyTEQexLCepf76u/8+RJZ5XMzrHBowQ2CxYp3IVofqFZhAX5Gp/XV8m0P0OeOt7TMqyrVix0Hbzm3Gd6KfFE7bXc2v1oxb3fEF8V0ymOWQ05wWPQS9y/VvwVPX02FEsV76P+wxjO1xdT/th+PLzwfO6x7vqJF8z/o7LUlRqx3uYNe7cSiyZmOhUIxBh0P4mano4cZHvpSqJRGbE7r2P97rRliEe6I/Ye9tBcAGXAEwP1HySxsVzj+rmhEIFrtcE0KkdmQBCKC3g9XP4Jan9vg2kPierPiref2VbUrhfQDilWD3ZKf9Nf75D/rkzTaFEYrX7Q+wOu4K/lVI31oP9HdyeI9MLZ7KkxNNRFqJWsW9OrK8M7bpuXWvNu/5znN81bdVdxDF7ImCjGGjzwfvp/aFYeiNevOfzo+M97lDnsTHrBKeUMz0rOjN/xLYdsZxqLAnn+6iiq92XfvXLqVtIU2uDwREsb75vxC+Gc2Kw3rQYuI4HShdPSTvMKddAGT2rcaIb8YwsZ7m2LZlCHUh27fw/8FzTs6PRcZ2L5/Lj2s1AwLBs2NEGkZGt+nc1Ev6mK1Gek28gRFULI8O4zgQV2iRLuzfkXtAWzWeUZF3bUrqmp5KPYDO8FQ9IKJVVla6h3BMeO6I85IL/SRdoOndbb+RN9/xmvYCcKU8xEAfYZ0z/yOq45pKjVVW9hyM5/9fYD7ex+YsX12j/1oV+Q4nPYHEDru80466snRMSALynvoRG7kPU7O09ILv78uaV/05Ituek8+wLMyIQIh0QPcYeMhQIlMGO+yn0kLW9I16s02yh91oQPAPZyRL/6hey6MwBJhDoWhbfDc57mHbEU7Y1Qqyu67MAJD/bL+KPR49etkMSU99ol7EHDNDv9nwLYI+TTc4Zpr6cKo/I8aZHEtRaLdIJwyhLH/770iIn5KsVu2MCnHRIxPyKWBjWRMQ15lTHTmvYElFpWeW3BAdJnnMnrcwMRmRtCNBodrmEj3b6nv3obwB9uRX5EA9r2fHaPunxCGPwWUqA4d4Uw5lds3lo62fFvOoMRjtFPcTRQXr2dGbKQRUB1JTrQjTv8TAFmRU47AW4WwPkraXt//I1ciMRF6pp2BDEUCGTcSAavSLmTIRMo4lWwMp3dFEV52ITIiSAU7GmlnpMZtEbsQ94XvjoUjTsYbuVsgdiSzRNN/EAg4bRQSbTBQKDkibZQbK4j8c2CManL+pwjhX0mKjOMXznhJGsVkiPlJ7L2/gn3+VcvFZF7tSqGKin5y/PFA0YOxAQlViYiqy5WR0/naK+KMWuK4wVVBXYoHakhtjUYjZqLgMp9p0WWmU1yUf6wkWNk0f3nIo3ZJknjFBZZ2qTxiaKkUR7OkolAr6RK5u8sxjwTa02AAyO62YwjlUwgd+WbLDubo1icPtEHea6dsjRDLslYq2aTby5MOBqExGmDlHILQaix6g5qQh5ZiPwnxmHiul8LKlkxA6q7DLZQb21IVIRk1SZnReAQaLDWqBDqs+CPaS3sRgghWx4/MY5w8aoSVEdD5aoirrsPWQDB9KGVrusxk6SHPmaubwbAPD00RqkZ3N4ryKtqb7AcpZIrB3Y3RvnxF+IkQwvm2qEM4bN2ZgNQ8FRZxCMVmG/lKvRMuW8FsCZh3Lt4TrYJUEyhawUa0OAUZlSwQOqSUCfEkeVXI5H1xDeEJLiGJ1ZtKSJMCZnhYJedA+RRLrHhCVgkJcp6rIzcwRlgXNAqlLJZMOX40ZSgOpLOclsJi/GTM0NhTpBnPn49NEj83LKbLiR/stLgUknQj02xPW0bwj1URVkOH9XM4/36qQjhczkILuBJYiIiRl7aBUf9UheLwrCmN97CZ2f7d7AqcI1HBJnEy1Wl0bSGEdR8++4/S6FXlxnJ59QPKVV8BTTUHan92H1VYnbnlMOMaf4ZwTWJqnVMoY6hMNl7U4eU81EUIgm7yj6opuAtQFgyEPDkJF+4wEBv9ryo0Qw9J1RzSzxDG8KsI7X4U0uniD19MBso4pM0odqEs+p8sNDHlgBIcfxXh6aJxCyhUtfF5CL/P7SrJ2uajuHMRxs48VFL6bQi34VchJf9T3efqHUghxbJEGPcZKYb/7v6dhCz1U7BxKT6KaN9YC6RKqLkCV8bLZhXK+qhRlu9ASt4Yv1Rxi38HSE4jyfM5hX4wwxr2u+5WjK7Xc11QggHsKDk8SZOs78btpr+VozBsGYqOoe7/5RcC0DwDIuOw3oUwsLTDaBv+Qvm4Smkb8i7a/iSR/eJWKdOsEM5Nckh4U7cfoaiYnIeyGkbVL5uzsmSeSeyfmh/H/IQq0F4nbuvEbfRxpo1PTiH6Kb4Ryzo6HWkI2PcJyxzGKgqRaUMalTPmrovhD+O2RddjVrToPFgM4+5DsNExfrprmzyBT4VkmH5mompDB7zaFAfIpAs1z2O5AG/kmd6BspEEN6uTKVBSUVavm9kVanT5ZyVqCTWFSCom6zxFhDH1YBvVZctIY8qHNI/twGUT6ph+UsEC+36iySQrB/tiqprysDYUzRGJY4RSEEzUoeqBuFLyuUMOSQi0KjhtSeXqpHZ9BZeelXF7DuFXcenOZo3g1X/8L2ZgyaYOIXJrXGI0kXRkGYqyt9Y8yab2xTIZe2IppgIiHQNOn8xFbBtwWiahcIexO187ponI6TKdS34vBjvPkqkySDmpL4WUhqei/sPSEOBNlq22K2zzBypIPUbVkn+wn1MuxbNpPSGsvN3vpaglkta8hKp+B7R/Wkj9EfdDd6L2mkzykjRPB8gmno/ANVRCzEKdUt7oWYnkfRhq4F26sgwHAz7jugjlAMJ38jldEx2SrhCPN0Hk04V0EHlqwVFRKTE5xYSXEKqnuj7vsV4iCYpdvwBuzyuWhhu3kG8H8w4xDqZNWoFcDBvheVwlY+d2ZYj41DjD27ZtY2pik8l+E0LRLOpxDza1SGwgt/bAFI36eKLBholAhEonApWGp6L2twBuRnMfq9U1x70iS3KBzjlQaWdsP+0kocuSKiY1GoqSa29Srh91ysAA6byrijeqyss/p3hTaFEq3feQkstUcdnU6bE2fQUH1iiuFAhqGjpINox1VlpSWtGyI6nxYt1bUoaMfqS/AqlK+e4ucaRQ8vAi1AV3sBQXn+I1MzAWMy5PenYlhSFdKQymv992yUcpypEsI7oYaezQemgmoPOTLL0pqUVpU/Run26UWi/Vz9Gmn9GtKUpkldXvKWCesmNwEFqrb/1qM57OkGcL+6Ap01jYAni2SYd4MqLD7eAjU6X2iN43ebtUS4ByppCNA2NSMFo8ExkLVtBEqaEDVxEH2o51L+Iz3NQpkG0UG83LKHobZchqPaC43bAK7cmXNqayI0U/7QUrRpkq+b4E0hMc9S+hFaWulMq5WdSJvMPJKBtWtAMDYwJi3Pq2sEQkl9FHJf8Fqj0Ww03Gjg0NbBvzfrtQNZJELVpUT3VisXpCnMVM2a3MSg6shBTxtTxE8zJouVJIgswvm/FydkmABWT4yWzRnKm+FUHagLFOZctHYj1l9aicaf4RWhSTAm6ENVq3R76vkRipHuTdeS4AXaOhA9cqO5C0jiITjy+8qWMw4heHZ0vmxAZ3qRbBMyR1PUSHDQNh+XeiAFwMNFuw3NWhTd+zxeQU15X/vHZVVDjquiktIxFmVrsiNN0oKtLq34kcfDHeQuAHk/OEPgozukrTYKbd0dijmaSNTbbBPK4p/Ur72YSN2DZdBS5daNqCF3GqnqSYroRKNW4KZaROP6du1Ysds419HB672FmJYr6jKftrL/RCbzI+UpvOGzGnvCypW1Ii/lhD072aVR65GOF2U863KplVpgZWUjf2hAOaWEc9kcXwpuFjaXUb5WJGInO0WBpnzhuXZXAQilxbuliwu2/JqWsrSU9KAPpSRUMphom6MN2bbEX7HcQIwBEAOaQ21qaK8cDceio+0mQW+WDjxdHkBD1x0CS2ic1/WilzHhoZ8dLYh1BGHUm2QU+XWDQeOa2isGjZIeJGkpO5HQL1aFX95FIaPIkcylargRHdNhFO4jYIU4Z6oqtcgataVFXZhatslyRf9FBS9pVBUc/TPd4g+yvc7RTLEKgtn0HfUy2ByhnZJZKtHSRYltLEjDwRU4biB+pBoOSfu2qk76x95pWayTZUopRYjL2L3P4KxCM4ybhYVB3nYzFcidjKv49/4KxM9UPLS4xZyXZNkSoxMryEYrdWBIQu1rfw1DM3EmM8qnmwVmKlppZ9KhVlTaXqrmGfLR40pZGJFVU/Q2SDRVLqapqWno0kZeTbWo5j3lvIPsjTi06awb8uYrGSNzOd/DJWBxUf1y5OsyjjNjUqQEr/l8BCJe0F9UckgHnZOqyWp6F4wms8bUK92w91skPqEdjWx61jKhp9PgiVXr+0ZN3QNP9BeaNhrC+tJk0czhx9li4GuZPGxmNkQ05HySsmZBv37Mkhsam4iCWS0xgukqRwMAB+Cy1euxz2Y5EEe3XE5NRQp91C3KJ6R9lCrhzRi6Q9RDUmZDRt4MjHav+uorGzlt2hOI0ldD2UWwhNkby910LL1W59UgnKWYRKiPZdmtJexirJ0dnRgsr4dBoT19T2U5UmmwvuqV7wIW0niZRTkg5Ai4dQbGpegdhrD9jrT7UEqD+SriZjaKtQL5OBJYeHm88VbyJuTZtwfEn8ci3Equ5cqwexTnCCqi2plqdFMj+RpaZogZoWkA2l6iSfkYIGF3AjHBLVQQKlyziV13fOGMEpr6pQ8Z3Ru8SKnR1enxJKRQpIuRhsYbkSm8T6LUACI8o3yF1JT5K+X4V+fP4oQrOMuwKsjdd0yW2QIIDTwuIAiTLgUjTs5DjqibFx9P4ulPHA2GbEq0rjtRYo19dmU+RYGbmYnnom88uh4GwY28Qy85CTgJTVo+0UBDzLBkqcEMCiM0VxdsoJktrfBZFZ0bx8YgOtDo0gBRaQaEu3a2ItAmMJ2D9V4IBUHVFABaFUrXQPPUzhrAyKnYZzEouANMfSxiubUXCbbrcyXMxts2yFCLmuIUcJEnU8v2ReqX8VjKcRootzk/x+S4V6xfpJXW2+cQQ8zBSU/jrUk7bAxGQ3YnemXsDNkLQmYcDYrazLxfBJO8mhFUG6Hvm9MpwCY5FBdIqwDKeYCLHt/Cyo5OHb2TUP1XijuKhF8XPzWPaco0gsL48Y1UzHzqsfVbhGl88CH1DIwMlS+A9KbIyURSoifWwn/+B1Fxcbsp96HyhTQxQXZXciQrmQSsEGo4JsEXFDW4mYTHQQ05x3ShIF55y3yBDfF/m9yBFXyJS0cJEk5zU2D+V4I8aAUKJEJWGCd46AAQJKYJhyBBRC6e6bcjHeqLklOCBRc90riUBlf4RgmdX2r4nx4bMbVMKI6Ch1LF9MOePy1DwwlVC72tVj0d/OkkrGso2IxD6X+2Oh61ViM7d1kbOZdsnwIR3VtDxIXzqQdqNsWia24Hsd9Af0SApOAuQDKql989nrQmZNHU4zIxYQAFj7De8phQCGl4YEm3X1EBWYHCQ2RIMkISks26SjRhxuEspkXqeBCNF45Tti+R7gj3MEyPgcdKEIlnUpA8J1CrFyWDigwYcicbCzkHFNqKZ9xlI3qxHg8jYqbNiJAGwzOvku58zdDDnHlG9QrnWP/Tfpm00z6X04mON+/caIBuo3q2IqkiOS467+DxTrx+Yp2+U4l6VW+739H24JdvGDvJ9cqGK9y/6bVS/s0tURc+rN/UTPUs4B7vcfiOn7pQv1IyGoXNGsv8X2pPnffb5+6m59V5Z1WATCcuJIFobPYbhfXxsAVlA4ILYPAADwYwCdASovA5QAPm02mEkkIqKhIRYJoIANiU3cLNnIX8A+wDzZTQaxeScwE2A/W6zGfwD8Gfyc8wH8o/AD9o/4B0gH8A/A/8wNv/2f/NAfi/8A/ACynqW/W7tT5n+E/Hr8nOrb437/fk780P8l6byXvVn3U/Gf4H94P8f80f14/FX53fpb2AP0n/vv6+f+L+594v9rvUB/Tf5r/4P9F7xP+O/0nsf/0f+R/4HuAf2X+D/+n2rv9z7LXoAf0H/D/9v2cv9b/6f8D+//0Xf1z/Pf+v/nfAR/QP67/5fz/+QD0AP3/9yT+Afv/71/RT+DfYB+gH7+9/ieakKfieoT4PF2+80FUWtv6pKgjaHUbkif1SVBG0Oo3JE/qkqCNodRuSJ/UpxO9NN6tzhLnPVjkD5su5DHI67rxXwqGZY8/BJdyXOBZC9gq5u3dV1EraBhxSEPrsuG6nmvvgGAFf7sft2b6tg9sfdHqT0wjG38ud1GRQbqFDa7sFLSG0T7p+mAGJfDuFRTDAG4mawbOkDwyGX5roT0dk10pvO6so1DNCK1khg1sEHJLDwjeql7G5v2FRCdPSjWGze4hB2qRs2nOMgueQQDHVDJtS7xJPsYUqnzHtZDL810J8AZdiYK7C0UTE19SKRiClqtYeLz9t2+xUw4AeQxzH2BkT8hp4+/+xnSafEE+wQE+3GpOTBdZgEbNSHA1AL4NWonxj4RE5No3hwPkmIUGp176menJdTHaK+ixOXdBBc5lbYRFHEXPnGG1iDMOwKkJYNJcvYmgcVWCoJ0wysGJHpShQual1lfHtq8dXi7gp4aP7qkoprlw0W9G4OnBsnWfrio6AemKG+I4PHRKKYANoaE7nlsCY7UDVoDKi+j5sjulFq5BENwEKm9oukjqm+j5sjqm+j5sjqm+j5sjqm+s1vYoIZ3VCl9ZXUv2woqT098UgEPDMLt/D7xKEzBLzlTYPc4eSS7NLszYPc4eUjDONn5h+cAV1SjGTG430IbdKhWKMAUQ3sPtovYqJQ2+y/cBq5nA8FBJXVfkkv0HRa53RGwe4nfHuSBxGDcSZZkqkelvWXoAP6f170hjbdnpxN1b6O0wWBQUGsDV9jyr2kdMbB+u+owqxWMP/CPjfpKCxoaAOp/h/m8/g4oHJviUzzn37Bzkbh+PyMgsokU1YSVzKNLQNZH5Z2NLQNZGTQfmQS6MCWXYbSvPo8KUKkA/ZzbtsvA9skMsUTD/F8P0QW1Qa3MdOkyYOE2WLUoEJwf2vd9A8bolcMXaPefa9QlrHWdEik+wD64rtPSUzZuwLPUrnWdZ1nWdZ1nWdZ1nWdZ1nWdZ1nWdZ1nWdZ1nWdZ1nWdZ1nWdZ1nWdZ1nWdZ1nWdakSGP1qe8uj0D8OwyXY36O0ZZGNd+3gY57v9P32Gj3nStAQxDPfxCWNNFicGPazsWJqxoPe00sV1FINPWXHbK6yEjPineq5ua1Vhozb8I3Pd6IPMjWB4QlmS0pzsoCWd0Waqb2JBW2tfhue0n8XmyZCAP7st0kIlENj+I/QwaynHGjpQrXLSYLdCCdSLjwait1W5iEgWTPozN85aaJh3ll0Zgg+N9Ez4SpK6LP320+PGWDpo+0OG+7WmKvthWcl7A7OBqBIFmP6JTltvFFtLOYn/eQcn35Lk9y3y45Q6FswyitflHSKgmExeEy95WZgPTpN3KcHzRvgM5t1VSH0A5bQwCOBcM5gO9HYszBDiBOrHyMV2Mk2pT665Q2xTTrbHUOArlBabs4VygtNxmWDIYmfAI7MpEjZ8zcfeXdp1Sl8V7PWL0KHanj/RcUR1Qgq4TQWL6TcaexfO+dqyT6FY4TdoUUtkhgo5yC22QywsBDuMS4XnpnMXKmkRT2tai89/qtcVK+y12FVHLXB+QAP+h+4TILubXgbDz+bOueHAE6taQOH/+EM7HYsKtVybWOARi2zwGBGF90jZK4yO4QWLtKwmz6YJP7r83q1l0C2pcH8L8bCWuGlepRhLg/mbY5thj+GeK4pzWwUKBRzcbzdsU0Vfp2sbCcnhVlo8qmzRs9wWxMqyzPiKeR9566FtpcehCcLLC4pYv7TWidbD1rapvXsV4CefLwRa3K8C9oljwTUuiJBGP23+G4wq4CqgnP2DfMsvs9t0DFAr44LewJhowGbPwl/Xv51SwRxwXjewbEhu8WgmCL88+9Mok/BiU7bwPtJouji3mffkAiHE6aRX14GM6fB/CFDXr3A10wxygQetI3cAx9P4C7sfgCoG8Ab2Bhs5vQ7nfWLJ0qHMZG4VbKyHEtyDOHDmkHIXPJAPO4U7/E3mgGlHvUBd7lIp/PHH9RUkeC5Aii5eMFLc//l8nxIRYFvSdTl7OwFcqXPATNNS2qksutR7jVALTXHzmFowiu2mLgqoltx3lHgZSH68/66DlejNYL4hAqMScJ3f9ByOLiwiuWJaVq8pFjkZHDn5egBCX9gwmFGwFguHVjh3UkQvdoozQsXyttZU7218zLookLkWkjE4I3H7ek6nOgHmfiGSm37kKvhNSD33hkwFcGF9gXmN/sL6KhtBgm2b5y2WSkU2cUjmux/GfnEuHktpMgdd3pJT7hGJwcfbjTIrHn8mLAKEMrcvO+cV1FbuCDVyrP/GRlSyDYxV9XuwegtngAAOWBThufSuAPciYBBPg4IfhuPXT6koPLIP66dMCcmCmE6dg0JS6OIEbneDsx1amWKnAT5rqgemh1kkxUtFEGXqiJD0dEGeoX0UuvRjH3W7Q6NEFmb9gGml+h2q/fL2F01UrjosDhRMxUnpGkm5yiOwn2d69T7r8R4yd/PNamScHaqQ5Z7Du2gyXwlLiHrWp1wN2Z/xfBE7IX+Op0z/nxoLp2jylt/QTGiVWwtfR5XGQS6aOvdqRki67BvmaxNyFWBRIaZt/ed19h5TbRCHp/h/qSB+yJZ544H4BA+WTezZIZ3ns14Mzswd6DpA4CojoDki5L+Npdyt1dm+wufJTpcG473YODWMs4ptXp/tGZnSWZRbtfokYu3dm0CtlScjzuMP56DSvFehNhNyp443iPaZ7q72r848b5gXse1hOFkhPMyylbE7coRaBnjUb/E5HiQClC8Q02nKkHD3j8/bUpmD2p7sbbryI7f7kB7a03/9121w8As+dNHhwZxjAEQ/EvdaXR5NOm9qKncY0REGSxqKQcZHI5g57lLM+aR8ScGjtrtmHLOpZxN4GWRoxIzh11e3im4gRcm1mDGhnZAgMjDubRBFXzf2wj0QNsnh7BTV1j60pwlKO9IYmFAn+/dsKF9iKtOGHKWC9vZ2I6Y3vNSo8vv1KMTLCSvqKojjPdopUFEYE8Oo9dj6kBqHZOLF9WsMIb24Fsarpb+aI9wSoW+FaWb+jzoHDQtsJzl+/SxrZcGjBzo0dBb/DC4b0WW0pq399/K6tp0ilKNGbumGAu+ats/0NDWSxKUcJ5JtIjkysgBRRlcBfzxfO6CvID6NHgp3rK5xGdptkdlKy0xORHV4sBpy4SVByjVRZ4XnN/a1M5pDbHoI4rpkqaTsRSvumMIy11tGMbThUXJLQhTEMgqOXPxKd+sDAYbVvMObyCEqBKFsaJonzA6yUvdtakoQtkvW5ewosGLxfeksGG9xlX/IZdameunQaO/udF33r85kilY393LnyfrHJ3cieUoMnokxakZqOMHXIoLmUcFaxeQmsOpYWk6BrqwamYm+zPjf0bDAVQmqkdH/OagoKBAWT7Hrw3/JuklOS5NIh4EN97MCMQdKwdZIbj1IAyA9thjwl/jbSsscSzBAbDWetAtJ0Gkn1h38FCOpC8zgeLdf6N/k3s9lP8oXcb36ZrNE+QA2PAY9zjjJu8ZxJ7cFz+ELufPsdtkZyCINin+fblcJ9tVO9nHPjrgNolv7J1nN/UoQ63cifBpMbVQ8GSi9b3qREC56NnV3xFIgq/G0fZsZFxCu59ahX6NQO/YlOab9xuo3zrsUXvS9rY2Oc08h2FN3FPzivKD+vA76cASMj916IZKHRsZquHMM7cKUN3ZpPiqqogOLHhJVoflCBg5CJsIPEJxXkqhKQWU1zcPF56f633RT09kvhqP//0N+CZ6UFOkq32QuutQkG0Ml8JZVXfe9NjSRgpNMfI17QPLadJ7BPQxO8DydvkmuxDiFpG59Z1hQnqqKXVa0uwGFCR5yUDbADY7ZLSn/Jmq0BSU5qJvANsSLNzl2xBpHVRgY0AeM9K8D74t95sdVbBmeBEiDwx+WcZxLrxHnM0FobzDwsAOaK/+nibQ8cs/50SY9ndVPwce+/PsWPWj+l3wZYY/6V+e56iIwCQ3Izh0gNKcu6+KFMN7s3EUw7Lmobv2TYjufrvfNWxMNBAXQSzJ4WDHE/i3LG8+tstlmh84KrWD2hJ/0aUzIQtn/ZZb/3EgEAZ3hxX5kxfcp2PVcFwZgHPGNtrxvS4NyB18H7CnJPUK44XesvMDjxJYstnFWwygzI14dGc0J2UCtq71XR5cCyBrGzLcEPAYkDjb8o1GDl2v7Fv/ONO047HX75ZWTiDhlsld13xzWBOzCV443mz818xL/Naen5CIoikm7cqcUnpuK3o93kqiB6J+AVhFurN/FYJsZ+i2IQDxz5dBH/T4EX65vL6UaCt9B3eIO07A/uC0SdojirdevuUoa4A52IwMHwt9KQ996gYa6NsmYjo1Xl+/WZVnhqdbiI0YntrqeWoclApRsaK7ytsYOHwqdU/atlF9Sn4jPEih8xQLPwbOgTdYlG+NfIqE9MHHWUAHhr2idbq2xuRHdF/Yqm0jJXtT5xOuo5zTzo2XbOn/uEmOJufsaX6/urdLZgn6y5ayqFPsSHfKs+SsRORbuPJ2CPTCY2IkN1KDDloDxgfw2gqYlIjlt1VZGf7qQ6mPONE4LwFr0+Srg+9aM+i0kGOOlj3j8DaEo7LvBnSMfclsVnnGO0E1zNQ9c0IX0ZrcqE/6B4CiJn+8jd3UzD2N7/wtOL4b2zDikSqCxsnZLIF1xfNyI2QHDJGGJW70HlevArHS9GRvJQIhpb8Va2cU0Y/tQEKyrFX9UtjT5pgFUNABPA41iiutY5lCmnRVmfgS0g21oxfGnKdzs4fStEIWJij5cjX9OoSUH2GwQZeWvp4fQFwoxQBo6Dc3aPmrVfN5JhORl95YEjiRMJ58IOEzaQdvyAKVd5QGcl1ivPMLGj5Oclhj9BcqQV7pOznTEpUAlMKEbbN4YIilCUeJi3KLn8E0N0KFt6QKrFz04mDEEHb+Y/Up2R1Vv+JzmpIGg8iSEV/cHbJT/O/TnPgOsPK0N74vb7+sugw8yYgI/o265wQGOYOfsBsCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==" alt="蔣俊彥地政士事務所 Logo">
+    <div><span class="badge">房貸試算</span></div>
+    <h1>房貸試算：新青安與一般房貸</h1>
+    <p>先確認是否使用新青安，再依選擇填寫條件，系統即時算出每月還款金額。</p>
+  </header>
+
+  <!-- Step 0 -->
+  <section class="mode-panel" aria-label="選擇貸款方式">
+    <h2>先確認：是否使用新青安？</h2>
+    <p class="mode-desc">使用新青安會先確認申請資格與額度上限；不使用則自由輸入利率與年限，直接試算每月還款。</p>
+    <div class="mode-options">
+      <label class="mode-option">
+        <input type="radio" name="loanMode" value="qingan" checked onchange="setMode()">
+        <span><strong>使用新青安（青安 3.0）</strong>
+        <span>確認年齡、所得、房產、房價與家庭身分等資格；超過身分上限部分以一般房貸 3% 試算。</span></span>
+      </label>
+      <label class="mode-option">
+        <input type="radio" name="loanMode" value="general" onchange="setMode()">
+        <span><strong>不使用青安（一般房貸）</strong>
+        <span>自由輸入貸款金額、年利率、年限與寬限期，直接算出每月還款金額與逐月明細。</span></span>
+      </label>
+    </div>
+  </section>
+
+  <!-- Qingan mode -->
+  <div id="qinganPanel">
+    <section class="step-panel">
+      <div class="step-heading"><span class="step-number">1</span><div>
+        <h2>確認申請資格</h2><p>先確認申請人條件與是否符合基本規定。</p></div></div>
+      <div class="form-grid">
+        <div class="form-group" id="grp_age">
+          <label for="age">1. 申貸款人年齡（歲）</label>
+          <input type="number" id="age" min="18" max="100" value="32" oninput="calculate()">
+          <div class="hint" id="hint_age">規定未滿 50 歲，且「年齡 ＋ 貸款年限 ≤ 80」</div>
+        </div>
+        <div class="form-group" id="grp_income">
+          <label for="income">2. 個人綜合所得年額（萬元）</label>
+          <input type="number" id="income" min="0" value="120" oninput="calculate()">
+          <div class="hint" id="hint_income">排富條款：個人年所得需在 200 萬元以下</div>
+        </div>
+        <div class="form-group full-width" id="grp_property">
+          <label>3. 戶籍與名下房產狀況</label>
+          <div class="radio-options">
+            <label class="radio-btn"><input type="radio" name="property" value="none" checked onchange="calculate()"> 本人、配偶及子女名下均無房</label>
+            <label class="radio-btn"><input type="radio" name="property" value="has" onchange="calculate()"> 名下已有房屋</label>
+          </div>
+          <div class="hint" id="hint_property">需完全無自有住宅</div>
+        </div>
+        <div class="form-group full-width" id="grp_usedBefore">
+          <label>4. 是否曾使用過青安貸款？</label>
+          <div class="radio-options">
+            <label class="radio-btn"><input type="radio" name="usedBefore" value="no" checked onchange="calculate()"> 否（未曾使用）</label>
+            <label class="radio-btn"><input type="radio" name="usedBefore" value="yes" onchange="calculate()"> 是（一生限貸一次）</label>
+          </div>
+          <div class="hint" id="hint_usedBefore">青安 3.0 每人一生限用一次</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step-panel">
+      <div class="step-heading"><span class="step-number">2</span><div>
+        <h2>填寫購屋資料</h2><p>選擇房屋所在地、總價與家庭身分。</p></div></div>
+      <div class="form-grid">
+        <div class="form-group" id="grp_location">
+          <label for="location">5. 預計購買房屋區域</label>
+          <select id="location" onchange="calculate()">
+            <option value="taipei">臺北市（總價上限 3,500 萬）</option>
+            <option value="newtaipei_hsinchu">新北市、新竹縣市（總價上限 2,500 萬）</option>
+            <option value="others" selected>其他縣市（含台中、台南、高雄等，總價上限 2,000 萬）</option>
+          </select>
+          <div class="hint" id="hint_location">依區域限制鑑價與成交總價</div>
+        </div>
+        <div class="form-group" id="grp_housePrice">
+          <label for="housePrice">6. 房屋成交或鑑價總價（萬元）</label>
+          <input type="number" id="housePrice" min="0" value="1600" oninput="calculate()">
+          <div class="hint" id="hint_housePrice">該區域總價上限為 2,000 萬元</div>
+        </div>
+        <div class="form-group full-width" id="grp_familyStatus">
+          <label>7. 家庭條件與特殊身分（最高核貸額度上限）</label>
+          <div class="radio-options">
+            <label class="radio-btn"><input type="radio" name="familyStatus" value="normal" checked onchange="calculate()"> 一般首購族（上限 1,000 萬）</label>
+            <label class="radio-btn"><input type="radio" name="familyStatus" value="newlywed" onchange="calculate()"> 💍 新婚家庭：申請日前 2 年內完成結婚登記（上限 1,200 萬）</label>
+            <label class="radio-btn"><input type="radio" name="familyStatus" value="children" onchange="calculate()"> 👶 育有未成年子女家庭，含本人或配偶懷孕中（上限 1,500 萬）</label>
+          </div>
+          <div class="hint" id="hint_familyStatus">選擇身分將決定青安額度上限；第 8 欄金額超過此上限的部分，自動改以一般房貸年利率 3% 試算，青安＋一般合計仍以不超過房屋總價 8 成為上限。</div>
+          <div class="family-note">
+            <p><strong>💍 新婚家庭（上限 1,200 萬）：</strong>須於<strong>申請日前 2 年內完成結婚登記</strong>，並提供戶籍謄本等證明供承貸銀行審認。若撥貸前因離婚喪失資格，最高額度回復為 1,000 萬；貸後婚姻關係消滅（配偶死亡除外），超過 1,000 萬部分的利息補貼將停止，已溢領部分會被追回。</p>
+            <p><strong>👶 育有未成年子女家庭（上限 1,500 萬）：</strong>育有未成年子女者適用，<strong>含本人或配偶孕有胎兒</strong>（須提供衛生福利部國民健康署編印之孕婦健康手冊等證明，非產檢診所自行發送之媽媽手冊）。離婚或單親者，未成年子女須與借款人<strong>同戶籍且借款人有監護權</strong>。若撥貸前子女已成年而喪失資格，最高額度回復為 1,000 萬。</p>
+            <p>同時符合新婚與育兒條件時，本試算依所選身分套用單一上限，不累加。實際資格與核貸金額仍以承貸銀行審認及財政部規定為準。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step-panel">
+      <div class="step-heading"><span class="step-number">3</span><div>
+        <h2>設定貸款方案</h2><p>輸入貸款總金額、年限及寬限期；超過青安上限部分以一般房貸 3% 試算。</p></div></div>
+      <div class="form-grid">
+        <div class="form-group" id="grp_loanAmount">
+          <label for="loanAmount">8. 欲申請貸款總金額（萬元）</label>
+          <input type="number" id="loanAmount" min="0" value="1000" oninput="calculate()">
+          <div class="hint" id="hint_loanAmount"></div>
+        </div>
+        <div class="form-group" id="grp_loanTerm">
+          <label for="loanTerm">9. 預計貸款年限（年）</label>
+          <select id="loanTerm" onchange="calculate()">
+            <option value="40" selected>40 年</option>
+            <option value="30">30 年</option>
+            <option value="20">20 年</option>
+          </select>
+          <div class="hint" id="hint_loanTerm">依年齡計算最長可貸 40 年</div>
+        </div>
+        <div class="form-group full-width" id="grp_gracePeriod">
+          <label for="gracePeriod">10. 申請寬限期（年）</label>
+          <select id="gracePeriod" onchange="calculate()">
+            <option value="5" selected>5 年（只繳利息）</option>
+            <option value="3">3 年</option>
+            <option value="0">0 年（不使用寬限期）</option>
+          </select>
+          <div class="hint">最長可申請 5 年寬限期</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- General mode -->
+  <div id="generalPanel" hidden>
+    <section class="step-panel">
+      <div class="step-heading"><span class="step-number">1</span><div>
+        <h2>自由輸入貸款條件</h2><p>不使用青安，不需確認資格；輸入後直接算出每月還款金額。</p></div></div>
+      <div class="form-grid">
+        <div class="form-group" id="grp_genAmount">
+          <label for="genAmount">貸款金額（萬元）</label>
+          <input type="number" id="genAmount" min="0" step="10" value="1000" oninput="calculate()">
+          <div class="hint" id="hint_genAmount">欲借的總金額，單位萬元</div>
+        </div>
+        <div class="form-group" id="grp_genRate">
+          <label for="genRate">年利率（%）</label>
+          <input type="number" id="genRate" min="0" step="0.01" value="3" oninput="calculate()">
+          <div class="hint" id="hint_genRate">自由輸入，例如 2.5 代表年利率 2.5%</div>
+        </div>
+        <div class="form-group" id="grp_genTerm">
+          <label for="genTerm">貸款年限（年）</label>
+          <input type="number" id="genTerm" min="1" max="50" step="1" value="30" oninput="calculate()">
+          <div class="hint" id="hint_genTerm">自由輸入，1～50 年</div>
+        </div>
+        <div class="form-group" id="grp_genGrace">
+          <label for="genGrace">寬限期（年）</label>
+          <input type="number" id="genGrace" min="0" max="10" step="1" value="0" oninput="calculate()">
+          <div class="hint" id="hint_genGrace">0 代表不使用寬限期；寬限期內只繳利息</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Results -->
+  <div class="result-heading">
+    <span class="result-kicker">試算結果</span>
+    <h2 id="resultTitle">你的房貸評估摘要</h2>
+    <p>修改上方資料，這裡會同步更新。</p>
+  </div>
+  <div id="resultContainer">
+    <div id="statusCard" class="status-card status-pass">
+      <div id="statusTitle" class="status-title"></div>
+      <ul id="statusReasons"></ul>
     </div>
 
-    <form id="calculatorForm">
-        <div class="form-grid">
-            <div class="form-group" id="grp_age">
-                <label for="age">1. 申貸款人年齡（歲）</label>
-                <input type="number" id="age" min="18" max="100" value="32"  required="">
-                <div class="hint" id="hint_age">規定未滿 50 歲，且「年齡 ＋ 貸款年限 ≤ 80」</div><div id="live_age" class="validation-live" aria-live="assertive"></div>
-            </div>
+    <div class="section-title">📊 貸款方案與還款摘要</div>
+    <div class="summary-cards" id="summaryCards"></div>
 
-            <div class="form-group" id="grp_income">
-                <label for="income">2. 個人綜合所得年額（萬元）</label>
-                <input type="number" id="income" min="0" value="120"  required="">
-                <div class="hint" id="hint_income">排富條款：個人年所得需在 200 萬元以下</div><div id="live_income" class="validation-live" aria-live="assertive"></div>
-            </div>
-
-            <div class="form-group full-width" id="grp_property">
-                <label>3. 戶籍與名下房產狀況</label>
-                <div class="radio-options">
-                    <label class="radio-btn"><input type="radio" name="property" value="none" checked="" onchange="evaluateAndCalculate()"> 本人、配偶及子女名下均無房</label>
-                    <label class="radio-btn"><input type="radio" name="property" value="has" onchange="evaluateAndCalculate()"> 名下已有房屋</label>
-                </div>
-                <div class="hint" id="hint_property">需完全無自有住宅</div>
-            </div>
-
-            <div class="form-group full-width" id="grp_usedBefore">
-                <label>4. 是否曾使用過青安貸款？</label>
-                <div class="radio-options">
-                    <label class="radio-btn"><input type="radio" name="usedBefore" value="no" checked="" onchange="evaluateAndCalculate()"> 否（未曾使用）</label>
-                    <label class="radio-btn"><input type="radio" name="usedBefore" value="yes" onchange="evaluateAndCalculate()"> 是（一生限貸一次）</label>
-                </div>
-                <div class="hint" id="hint_usedBefore">青安 3.0 每人一生限用一次</div>
-            </div>
-
-            <div class="form-group" id="grp_location">
-                <label for="location">5. 預計購買房屋區域</label>
-                <select id="location" onchange="evaluateAndCalculate()">
-                    <option value="taipei">臺北市（總價上限 3,500 萬）</option>
-                    <option value="newtaipei_hsinchu">新北市、新竹縣市（總價上限 2,500 萬）</option>
-                    <option value="others" selected="">其他縣市（含台中、台南、高雄等，總價上限 2,000 萬）</option>
-                </select>
-                <div class="hint" id="hint_location">依區域限制鑑價與成交總價</div>
-            </div>
-
-            <div class="form-group" id="grp_housePrice">
-                <label for="housePrice">6. 房屋成交或鑑價總價（萬元）</label>
-                <input type="number" id="housePrice" min="0" value="1600" oninput="evaluateAndCalculate()" required="">
-                <div class="hint" id="hint_housePrice">該區域總價上限為 2000 萬元</div>
-            </div>
-
-            <div class="form-group full-width" id="grp_familyStatus">
-                <label>7. 家庭條件與特殊身分（最高核貸額度上限）</label>
-                <div class="radio-options">
-                    <label class="radio-btn"><input type="radio" name="familyStatus" value="normal" checked="" onchange="evaluateAndCalculate()"> 一般首購族（上限 1,000 萬）</label>
-                    <label class="radio-btn"><input type="radio" name="familyStatus" value="newlywed" onchange="evaluateAndCalculate()"> 💍 新婚家庭：結婚 2 年內（上限 1,200 萬）</label>
-                    <label class="radio-btn"><input type="radio" name="familyStatus" value="children" onchange="evaluateAndCalculate()"> 👶 育有未成年子女家庭（上限 1,500 萬）</label>
-                </div>
-                <div class="hint" id="hint_familyStatus">選擇身分將決定最高可申辦的額度上限</div>
-            </div>
-
-            <div class="form-group" id="grp_loanAmount">
-                <label for="loanAmount">8. 欲申請青安貸款金額（萬元）</label>
-                <input type="number" id="loanAmount" min="0" value="1000" oninput="evaluateAndCalculate()" required="">
-                <div class="hint" id="hint_loanAmount">✓ 符合：目前身分（一般身分）額度上限為 1000 萬（8成上限 1280 萬）</div>
-            </div>
-
-            <div class="form-group" id="grp_loanTerm">
-                <label for="loanTerm">9. 預計貸款年限（年）</label>
-                <select id="loanTerm" onchange="evaluateAndCalculate()">
-                    <option value="40" selected="">40 年</option>
-                    <option value="30">30 年</option>
-                    <option value="20">20 年</option>
-                </select>
-                <div class="hint" id="hint_loanTerm">依年齡計算最長可貸 40 年</div>
-            </div>
-
-            <div class="form-group full-width" id="grp_gracePeriod">
-                <label for="gracePeriod">10. 申請寬限期（年）</label>
-                <select id="gracePeriod" onchange="evaluateAndCalculate()">
-                    <option value="5" selected="">5 年（只繳利息）</option>
-                    <option value="3">3 年</option>
-                    <option value="0">0 年（不使用寬限期）</option>
-                </select>
-                <div class="hint">最長可申請 5 年寬限期</div>
-            </div>
-        </div>
-    </form>
-
-    <div id="resultContainer" style="display: block;">
-        <div id="statusCard" class="result-status-card status-pass">
-            <div id="statusTitle" class="status-title">✓ 符合青安 3.0 申辦資格</div>
-            <ul id="statusReasons" style="margin: 8px 0 0 0; padding-left: 20px;"></ul>
-        </div>
-
-        <div id="calculationSection" style="display: block;">
-            <div class="section-title">📊 貸款方案與分段還款摘要</div>
-            
-            <div class="summary-cards">
-                <div class="card">
-                    <div class="card-label">最終核算青安額度</div>
-                    <div class="card-value" id="finalLoanVal">1000 萬</div>
-                    <div class="card-subtext" id="loanCapNote">一般身分上限 1000 萬</div>
-                </div>
-                <div class="card">
-                    <div class="card-label">最長可貸年限</div>
-                    <div class="card-value" id="finalTermVal">40 年</div>
-                    <div class="card-subtext" id="termNote">滿足年限要求</div>
-                </div>
-                <div class="card">
-                    <div class="card-label">寬限期月繳（只繳息）</div>
-                    <div class="card-value" id="graceMonthlyVal">$14,792</div>
-                    <div class="card-subtext">前 3 年補貼階段</div>
-                </div>
-            </div>
-
-            <div class="section-title" style="margin-top: 24px;">📅 各階段月繳負擔明細（本息均攤階段）</div>
-            <div class="table-responsive">
-                <table class="amortization-table">
-                    <thead>
-                        <tr>
-                            <th>階段期數</th>
-                            <th>適用利率</th>
-                            <th>寬限期內月繳</th>
-                            <th>寬限期後月繳（本息均攤）</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>第 1 ~ 3 年</strong><br><small style="color:var(--text-muted)">(1-36 個月)</small></td>
-                            <td><span style="color: var(--success); font-weight: 700;">1.775%</span><br><small style="color:var(--text-muted)">(享有完整 2 碼補貼)</small></td>
-                            <td id="p1Grace">$14,792</td>
-                            <td id="p1Monthly" style="font-weight: 700; color: var(--primary);">仍在寬限期</td>
-                        </tr>
-                        <tr>
-                            <td><strong>第 4 年</strong><br><small style="color:var(--text-muted)">(37-48 個月)</small></td>
-                            <td><strong>1.900%</strong><br><small style="color:var(--text-muted)">(補貼減少半碼)</small></td>
-                            <td id="p2Grace">$15,833</td>
-                            <td id="p2Monthly" style="font-weight: 700; color: var(--primary);">仍在寬限期</td>
-                        </tr>
-                        <tr>
-                            <td><strong>第 5 年起</strong><br><small style="color:var(--text-muted)">(49 個月後)</small></td>
-                            <td><strong>2.025%</strong><br><small style="color:var(--text-muted)">(回歸一般優惠利率)</small></td>
-                            <td id="p3Grace">$16,875</td>
-                            <td id="p3Monthly" style="font-weight: 700; color: var(--primary);">$33,255</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- 比較利率功能區 -->
-            <div class="comparison-control-box">
-                <div>
-                    <strong style="color: var(--text-main); font-size: 0.98rem;">💡 一般商業房貸利率比較</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">輸入欲比較的商業銀行利率，系統將即時計算利息節省金額：</div>
-                </div>
-                <div class="comparison-input-group">
-                    <label for="compareRate" style="margin: 0; font-size: 0.9rem;">比較利率：</label>
-                    <input type="number" id="compareRate" value="2.185" step="0.001" min="0" max="10" oninput="evaluateAndCalculate()">
-                    <span style="font-weight: 600;">%</span>
-                </div>
-            </div>
-
-            <div class="highlight-savings" id="savingsBox" style="border-color: var(--success); background-color: var(--success-bg);">
-        <div style="font-size: 1.05rem; margin-bottom: 6px; font-weight: 700;">
-            ✦ 相較於一般商業房貸（2.185%）：
-        </div>
-        <div style="font-size: 1rem; margin-bottom: 4px;">
-            前 3 年補貼期預估可節省利息：<strong style="font-size: 1.25rem; color: var(--success);">$123,000</strong> 元
-        </div>
-        <div style="font-size: 0.9rem; color: #475569;">
-            全期 40 年累計省下總利息約：<strong>$515,563</strong> 元 
-        </div>
+    <div id="phaseSection">
+      <div class="section-title">📅 各階段月繳負擔明細（青安分段利率）</div>
+      <div class="table-responsive">
+        <table>
+          <thead><tr>
+            <th>階段期數</th><th>青安適用利率</th>
+            <th>寬限期內月繳（合計）</th><th>寬限期後月繳（合計，本息均攤）</th>
+          </tr></thead>
+          <tbody>
+            <tr><td><strong>第 1～3 年</strong><br><small>(第 1～36 個月)</small></td>
+              <td><strong>1.900%</strong><br><small>(完整 2 碼優惠)</small></td>
+              <td id="p1Grace">—</td><td id="p1Monthly">—</td></tr>
+            <tr><td><strong>第 4 年</strong><br><small>(第 37～48 個月)</small></td>
+              <td><strong>2.025%</strong><br><small>(優惠減少半碼)</small></td>
+              <td id="p2Grace">—</td><td id="p2Monthly">—</td></tr>
+            <tr><td><strong>第 5 年</strong><br><small>(第 49～60 個月)</small></td>
+              <td><strong>2.150%</strong><br><small>(優惠再減少半碼)</small></td>
+              <td id="p3Grace">—</td><td id="p3Monthly">—</td></tr>
+            <tr><td><strong>第 6 年</strong><br><small>(第 61～72 個月)</small></td>
+              <td><strong>2.275%</strong><br><small>(最後一年優惠)</small></td>
+              <td id="p4Grace">—</td><td id="p4Monthly">—</td></tr>
+            <tr><td><strong>第 7 年起</strong><br><small>(第 73 個月起)</small></td>
+              <td><strong>2.400%</strong><br><small>(回復原貸款利率)</small></td>
+              <td id="p5Grace">—</td><td id="p5Monthly">—</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-        </div>
+
+    <div class="section-title" id="monthlyTitle">📋 每月還款明細表</div>
+    <p class="hint" id="monthlySummary" style="margin:0;line-height:1.7"></p>
+    <div class="monthly-wrap">
+      <table class="monthly" id="monthlyTable">
+        <thead id="monthlyHead"></thead>
+        <tbody id="monthlyBody"></tbody>
+        <tfoot id="monthlyFoot"></tfoot>
+      </table>
     </div>
-</div>
 
-
-<div id="validationModal" class="validation-modal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="validationModalTitle" aria-describedby="validationModalMessage">
-  <div class="validation-modal">
-    <h2 id="validationModalTitle">資格不符提醒</h2>
-    <p id="validationModalMessage"></p>
-    <button type="button" id="validationModalClose">我知道了</button>
+    <p class="footnote" id="footnoteQingan">
+      青安利率依財政部公告：郵政 2 年期定期儲金未達 500 萬元機動利率自 2026/12/23 調升至 1.845%；
+      青安一段式機動利率依規定及逐年退場補貼計算，試算利率依序為 1.900%、2.025%、2.150%、2.275%、2.400%。
+      超過第 7 欄身分上限的部分，以一般房貸年利率 3% 試算，並假設與青安相同貸款年限及寬限期（寬限期只繳息，之後本息平均攤還）；
+      青安＋一般房貸合計以不超過房屋總價 8 成為試算上限。實際利率、年限、寬限期及核貸成數仍以承貸銀行核定及撥貸時公告為準。
+      <br>資料來源：
+      <a href="https://www.nta.gov.tw/singlehtml/109" target="_blank" rel="noopener">財政部國庫署青安 3.0 問答集</a>、
+      <a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=062b1f0e68a44c3f9a522a5adee35160" target="_blank" rel="noopener">財政部 2026/12/23 利率調整新聞稿</a>。
+    </p>
+    <p class="footnote" id="footnoteGeneral" hidden>
+      一般房貸試算假設：年利率固定不變，寬限期內只繳利息，寬限期後以剩餘本金與剩餘期數本息平均攤還。
+      實際核貸利率、年限、寬限期、成數及相關費用，仍以承貸銀行核定為準。
+    </p>
   </div>
 </div>
+
 <script>
+const GENERAL_EXCESS_RATE = 0.03; // 青安模式下，超過上限部分的一般房貸利率
+const QINGAN_PHASES = [
+  { start: 1,  end: 36,       rate: 0.01900 },
+  { start: 37, end: 48,       rate: 0.02025 },
+  { start: 49, end: 60,       rate: 0.02150 },
+  { start: 61, end: 72,       rate: 0.02275 },
+  { start: 73, end: Infinity, rate: 0.02400 }
+];
+const $ = id => document.getElementById(id);
+const money = v => '$' + Math.round(v).toLocaleString('zh-TW');
+const fmtWan = v => Number(Number(v).toFixed(2)).toLocaleString('zh-TW');
+const num = id => parseFloat($(id).value) || 0;
+const radioVal = name => document.querySelector('input[name="' + name + '"]:checked').value;
+
+function calcPMT(principal, annualRate, months) {
+  if (months <= 0 || principal <= 0) return 0;
+  const r = annualRate / 12;
+  if (r === 0) return principal / months;
+  return principal * r / (1 - Math.pow(1 + r, -months));
+}
+function phaseIndex(month) {
+  return QINGAN_PHASES.findIndex(p => month >= p.start && month <= p.end);
+}
+/* 逐月試算：寬限期只繳息；利率變動或寬限期結束時，
+   以當時剩餘本金及剩餘期數重新計算本息均攤月付金。 */
+function simulateLoan(principal, totalMonths, graceMonths, rateForMonth) {
+  let balance = principal, totalInterest = 0;
+  const phasePayments = Array(QINGAN_PHASES.length).fill(null);
+  const schedule = [];
+  let currentPayment = 0, previousRate = null, previousGrace = null;
+  for (let month = 1; month <= totalMonths; month++) {
+    const annualRate = rateForMonth(month);
+    const inGrace = month <= graceMonths;
+    if (!inGrace && (previousGrace === true || previousRate !== annualRate || month === 1)) {
+      currentPayment = Math.round(calcPMT(balance, annualRate, totalMonths - month + 1));
+    }
+    const interest = Math.round(balance * annualRate / 12);
+    totalInterest += interest;
+    const pi = phaseIndex(month);
+    if (pi >= 0 && !inGrace && phasePayments[pi] === null) phasePayments[pi] = currentPayment;
+    let principalPaid = 0, payment;
+    if (inGrace) {
+      payment = interest;
+    } else {
+      principalPaid = month === totalMonths ? balance
+        : Math.min(balance, Math.max(0, currentPayment - interest));
+      payment = principalPaid + interest;
+      balance = Math.max(0, balance - principalPaid);
+    }
+    schedule.push({ month, annualRate, payment, interest, principal: principalPaid, balance, inGrace });
+    previousRate = annualRate; previousGrace = inGrace;
+  }
+  return { totalInterest, phasePayments, schedule };
+}
 function setFieldStatus(grpId, hintId, isPass, normalMsg, failMsg) {
-    const grp = document.getElementById(grpId);
-    const hint = document.getElementById(hintId);
-    if (!grp) return;
+  const grp = $(grpId), hint = $(hintId);
+  if (!grp) return;
+  grp.classList.toggle('field-invalid', !isPass);
+  if (hint) {
+    hint.textContent = isPass ? normalMsg : '✕ ' + failMsg;
+    hint.className = isPass ? 'hint' : 'hint hint-error';
+  }
+}
+function setStatus(kind, title, reasons) {
+  $('statusCard').className = 'status-card status-' + kind;
+  $('statusTitle').textContent = title;
+  $('statusReasons').innerHTML = (reasons || []).map(r => '<li>' + r + '</li>').join('');
+}
+function renderCards(cards) {
+  $('summaryCards').innerHTML = cards.map((c, i) =>
+    '<div class="card' + (i === 4 ? ' card-primary' : '') + '">' +
+    '<div class="card-label">' + c[0] + '</div>' +
+    '<div class="card-value">' + c[1] + '</div>' +
+    '<div class="card-subtext">' + c[2] + '</div></div>'
+  ).join('');
+}
+const sumBy = (rows, key) => rows.reduce((t, r) => t + r[key], 0);
 
-    if (isPass) {
-        grp.classList.remove('field-invalid');
-        if (hint) {
-            hint.textContent = normalMsg;
-            hint.className = 'hint';
-        }
-    } else {
-        grp.classList.add('field-invalid');
-        if (hint) {
-            hint.textContent = '✕ ' + failMsg;
-            hint.className = 'hint hint-error';
-        }
-    }
+function setMode() {
+  const mode = radioVal('loanMode');
+  $('qinganPanel').hidden = mode !== 'qingan';
+  $('generalPanel').hidden = mode !== 'general';
+  $('phaseSection').hidden = mode !== 'qingan';
+  $('footnoteQingan').hidden = mode !== 'qingan';
+  $('footnoteGeneral').hidden = mode !== 'general';
+  $('resultTitle').textContent = mode === 'qingan' ? '你的房貸評估摘要' : '一般房貸試算結果';
+  $('monthlyTitle').textContent = mode === 'qingan'
+    ? '📋 每月還款明細表（青安＋一般房貸 3%）' : '📋 每月還款明細表（一般房貸）';
+  calculate();
+}
+function calculate() {
+  if (radioVal('loanMode') === 'qingan') calculateQingan();
+  else calculateGeneral();
 }
 
-function calcPMT(principal, rate, n) {
-    if (n <= 0 || principal <= 0) return 0;
-    return principal * (rate * Math.pow(1 + rate, n)) / (Math.pow(1 + rate, n) - 1);
+/* ---------- 使用新青安 ---------- */
+function calculateQingan() {
+  const age = parseInt($('age').value) || 0;
+  const income = num('income');
+  const property = radioVal('property');
+  const usedBefore = radioVal('usedBefore');
+  const location = $('location').value;
+  const housePrice = num('housePrice');
+  const familyStatus = radioVal('familyStatus');
+  const inputLoan = num('loanAmount');
+  const inputTerm = parseInt($('loanTerm').value) || 30;
+  const graceYears = parseInt($('gracePeriod').value) || 0;
+  let isPassAll = true;
+  const failReasons = [];
+
+  const passAge = age > 0 && age < 50;
+  setFieldStatus('grp_age', 'hint_age', passAge,
+    '規定未滿 50 歲，且「年齡 ＋ 貸款年限 ≤ 80」', '申貸人年齡需未滿 50 歲！');
+  if (!passAge) { isPassAll = false; failReasons.push('申貸時年齡需未滿 50 歲。'); }
+
+  const maxAllowedTermByAge = 80 - age;
+  const passTerm = maxAllowedTermByAge >= 10;
+  setFieldStatus('grp_loanTerm', 'hint_loanTerm', passTerm,
+    '依年齡計算最長可貸 ' + Math.min(40, Math.max(0, maxAllowedTermByAge)) + ' 年',
+    '年齡(' + age + ')加計年限超過 80 上限！');
+  if (!passTerm) { isPassAll = false; failReasons.push('年齡加計貸款年限不得超過 80。'); }
+
+  const passIncome = income <= 200;
+  setFieldStatus('grp_income', 'hint_income', passIncome,
+    '排富條款：個人年所得需在 200 萬元以下', '個人年收入超過 200 萬排富門檻！');
+  if (!passIncome) { isPassAll = false; failReasons.push('個人年收入超過 200 萬元排富門檻。'); }
+
+  const passProperty = property === 'none';
+  setFieldStatus('grp_property', 'hint_property', passProperty,
+    '需完全無自有住宅', '借款人及配偶、子女名下不可有房產！');
+  if (!passProperty) { isPassAll = false; failReasons.push('本人、配偶及未成年子女名下須完全無自有住宅。'); }
+
+  const passUsed = usedBefore === 'no';
+  setFieldStatus('grp_usedBefore', 'hint_usedBefore', passUsed,
+    '青安 3.0 每人一生限用一次', '青安貸款規定一生只能申請一次！');
+  if (!passUsed) { isPassAll = false; failReasons.push('青安 3.0 嚴格規範每人一生僅能申請一次。'); }
+
+  const maxPriceCap = location === 'taipei' ? 3500
+    : (location === 'newtaipei_hsinchu' ? 2500 : 2000);
+  const passHousePrice = housePrice > 0 && housePrice <= maxPriceCap;
+  setFieldStatus('grp_housePrice', 'hint_housePrice', passHousePrice,
+    '該區域總價上限為 ' + fmtWan(maxPriceCap) + ' 萬元',
+    '房屋總價(' + fmtWan(housePrice) + ' 萬)超過該區上限(' + fmtWan(maxPriceCap) + ' 萬)！');
+  if (!passHousePrice) { isPassAll = false; failReasons.push('成交與鑑價總價超過該區域上限（' + fmtWan(maxPriceCap) + ' 萬元）。'); }
+
+  let familyCap = 1000, familyName = '一般身分';
+  if (familyStatus === 'newlywed') { familyCap = 1200; familyName = '新婚家庭'; }
+  else if (familyStatus === 'children') { familyCap = 1500; familyName = '育有未成年子女'; }
+
+  const maxLtvAmount = housePrice * 0.8;
+  const effectiveLoanCap = Math.min(familyCap, maxLtvAmount);
+  const capBreakdown = '取較低者：' + familyName + '上限 ' + fmtWan(familyCap) +
+    ' 萬；房屋總價 ' + fmtWan(housePrice) + ' 萬 × 80% = ' + fmtWan(maxLtvAmount) + ' 萬';
+  const qinganAmount = Math.max(0, Math.min(inputLoan, effectiveLoanCap));
+  const generalAmount = Math.max(0, inputLoan - qinganAmount);
+  const passLoanAmount = inputLoan > 0 && inputLoan <= maxLtvAmount;
+  setFieldStatus('grp_loanAmount', 'hint_loanAmount', passLoanAmount,
+    generalAmount > 0
+      ? '✓ 已拆分試算：青安 ' + fmtWan(qinganAmount) + ' 萬（' + familyName + '上限 ' + fmtWan(familyCap) +
+        ' 萬）＋一般房貸 ' + fmtWan(generalAmount) + ' 萬（年利率 3%）＝總額 ' + fmtWan(inputLoan) +
+        ' 萬，未超過房屋總價 8 成上限 ' + fmtWan(maxLtvAmount) + ' 萬。'
+      : '✓ 全額適用青安：申請 ' + fmtWan(inputLoan) + ' 萬，未超過青安實際上限 ' +
+        fmtWan(effectiveLoanCap) + ' 萬（' + capBreakdown + '）。超過第 7 欄身分上限的部分，自動以一般房貸年利率 3% 試算。',
+    inputLoan <= 0 ? '請輸入欲申請的貸款總金額。'
+      : '青安＋一般房貸合計 ' + fmtWan(inputLoan) + ' 萬，超過房屋總價 8 成上限 ' +
+        fmtWan(maxLtvAmount) + ' 萬（房屋總價 ' + fmtWan(housePrice) + ' 萬 × 80%），' +
+        '如需符合規定請降至 ' + fmtWan(maxLtvAmount) + ' 萬以下；下方仍依目前總額試算每月應繳金額。');
+  if (!passLoanAmount && inputLoan > 0) {
+    failReasons.push('貸款總金額超過房屋總價 8 成上限（' + fmtWan(maxLtvAmount) + ' 萬元）。');
+  }
+
+  const isEligible = isPassAll && passLoanAmount;
+  if (isEligible) {
+    setStatus('pass', '✓ 符合青安 3.0 申辦資格', []);
+  } else {
+    setStatus('fail', '✕ 未符合青安 3.0 申辦資格（請檢視紅色標示欄位）',
+      failReasons.concat('即使未符合資格，下方仍依目前輸入的金額、年限與寬限期試算每月應繳金額，僅供參考。'));
+  }
+
+  const finalTerm = maxAllowedTermByAge >= 1
+    ? Math.min(inputTerm, maxAllowedTermByAge, 40) : Math.min(inputTerm, 40);
+  const totalMonths = finalTerm * 12;
+  const graceMonths = Math.max(0, Math.min(graceYears * 12, totalMonths - 12));
+  const P = qinganAmount * 10000, PGeneral = generalAmount * 10000;
+  const q = simulateLoan(P, totalMonths, graceMonths,
+    m => QINGAN_PHASES[phaseIndex(m)].rate);
+  const g = simulateLoan(PGeneral, totalMonths, graceMonths, () => GENERAL_EXCESS_RATE);
+  const breakdown = (a, b) => generalAmount > 0
+    ? '<br><small>青安 ' + money(a) + '＋一般 ' + money(b) + '</small>' : '';
+
+  // 階段明細
+  const graceIds = ['p1Grace','p2Grace','p3Grace','p4Grace','p5Grace'];
+  const payIds = ['p1Monthly','p2Monthly','p3Monthly','p4Monthly','p5Monthly'];
+  QINGAN_PHASES.forEach((phase, i) => {
+    const phaseEnd = Math.min(phase.end, totalMonths);
+    const hasMonths = phase.start <= totalMonths;
+    const graceApplies = hasMonths && graceMonths >= phase.start;
+    const qGrace = Math.round(P * phase.rate / 12);
+    const gGrace = Math.round(PGeneral * GENERAL_EXCESS_RATE / 12);
+    $(graceIds[i]).innerHTML = graceApplies
+      ? money(qGrace + gGrace) + breakdown(qGrace, gGrace) : '—';
+    let html = '—';
+    if (hasMonths) {
+      const qp = q.phasePayments[i], gp = g.phasePayments[i] || 0;
+      if (phase.start <= graceMonths && phaseEnd <= graceMonths) html = '仍在寬限期';
+      else if (qp !== null) html = money(qp + gp) + breakdown(qp, gp);
+    }
+    $(payIds[i]).innerHTML = html;
+  });
+
+  const qGraceFirst = Math.round(P * QINGAN_PHASES[0].rate / 12);
+  const gGraceFirst = Math.round(PGeneral * GENERAL_EXCESS_RATE / 12);
+  const firstIdx = q.phasePayments.findIndex(v => v !== null);
+  const postQ = firstIdx >= 0 ? q.phasePayments[firstIdx] : 0;
+  const postG = firstIdx >= 0 ? (g.phasePayments[firstIdx] || 0) : 0;
+
+  renderCards([
+    ['貸款總額', fmtWan(Math.max(0, inputLoan)) + ' 萬',
+      generalAmount > 0 ? '青安 ' + fmtWan(qinganAmount) + ' 萬＋一般房貸 ' + fmtWan(generalAmount) + ' 萬（3%）' : '全額適用青安'],
+    ['青安額度', fmtWan(qinganAmount) + ' 萬',
+      familyName + '上限 ' + fmtWan(familyCap) + ' 萬；實際上限 ' + fmtWan(effectiveLoanCap) + ' 萬（與房價 8 成取較低者）'],
+    ['一般房貸額度', fmtWan(generalAmount) + ' 萬',
+      generalAmount > 0 ? '超過' + familyName + '上限部分，年利率 3%' : '未超過青安上限，無一般房貸部分'],
+    ['最長可貸年限', finalTerm + ' 年',
+      maxAllowedTermByAge < 1 ? '年齡＋年限已超過 80，月繳暫依所選年限試算'
+        : (maxAllowedTermByAge < inputTerm ? '受限於年齡+年限≤80' : '滿足年限要求')],
+    ['寬限期後預估月繳（合計）', firstIdx >= 0 ? money(postQ + postG) : '—',
+      generalAmount > 0 ? '青安 ' + money(postQ) + '＋一般 ' + money(postG) + '（3%），本息平均攤還'
+        : '本息平均攤還，依利率階段調整'],
+    ['寬限期月繳（合計，只繳息）', graceMonths > 0 ? money(qGraceFirst + gGraceFirst) : '未申請寬限期',
+      graceMonths > 0
+        ? (generalAmount > 0 ? '青安 ' + money(qGraceFirst) + '＋一般 ' + money(gGraceFirst) + '（3%）' : '只繳利息')
+        : '未使用寬限期則不適用']
+  ]);
+
+  // 每月明細（青安＋一般）
+  const totalPaymentAll = sumBy(q.schedule, 'payment') + sumBy(g.schedule, 'payment');
+  const totalInterestAll = q.totalInterest + g.totalInterest;
+  $('monthlySummary').textContent =
+    (isEligible ? '' : '未符合青安 3.0 資格，以下仍依目前輸入條件試算，僅供參考。') +
+    '共 ' + totalMonths + ' 期（' + finalTerm + ' 年）' +
+    (graceMonths > 0 ? '，前 ' + graceMonths + ' 期為寬限期（只繳息，底色標示）' : '，無寬限期') +
+    '；青安 ' + fmtWan(qinganAmount) + ' 萬' +
+    (generalAmount > 0 ? '＋一般房貸 ' + fmtWan(generalAmount) + ' 萬（年利率 3%）' : '，無一般房貸部分') +
+    '。總利息 ' + money(totalInterestAll) + '（青安 ' + money(q.totalInterest) +
+    (generalAmount > 0 ? '＋一般 ' + money(g.totalInterest) : '') +
+    '），總繳款 ' + money(totalPaymentAll) + '。';
+  $('monthlyTable').className = 'monthly wide';
+  $('monthlyHead').innerHTML = '<tr><th>期數</th><th>青安利率</th><th>青安月繳</th>' +
+    '<th>一般月繳（3%）</th><th>合計月繳</th><th>青安本金</th><th>青安利息</th>' +
+    '<th>一般本金</th><th>一般利息</th><th>剩餘本金合計</th></tr>';
+  $('monthlyBody').innerHTML = q.schedule.map((row, i) => {
+    const gr = g.schedule[i];
+    return '<tr' + (row.inGrace ? ' class="grace-row"' : '') + '>' +
+      '<td>第 ' + row.month + ' 期<br><small>第 ' + Math.ceil(row.month / 12) + ' 年</small></td>' +
+      '<td>' + (row.annualRate * 100).toFixed(3) + '%</td>' +
+      '<td>' + money(row.payment) + '</td>' +
+      '<td>' + (generalAmount > 0 ? money(gr.payment) : '—') + '</td>' +
+      '<td class="total">' + money(row.payment + gr.payment) + '</td>' +
+      '<td>' + money(row.principal) + '</td><td>' + money(row.interest) + '</td>' +
+      '<td>' + (generalAmount > 0 ? money(gr.principal) : '—') + '</td>' +
+      '<td>' + (generalAmount > 0 ? money(gr.interest) : '—') + '</td>' +
+      '<td>' + money(row.balance + gr.balance) + '</td></tr>';
+  }).join('');
+  $('monthlyFoot').innerHTML = '<tr><td>合計</td><td>—</td>' +
+    '<td>' + money(sumBy(q.schedule, 'payment')) + '</td>' +
+    '<td>' + (generalAmount > 0 ? money(sumBy(g.schedule, 'payment')) : '—') + '</td>' +
+    '<td>' + money(totalPaymentAll) + '</td>' +
+    '<td>' + money(sumBy(q.schedule, 'principal')) + '</td>' +
+    '<td>' + money(q.totalInterest) + '</td>' +
+    '<td>' + (generalAmount > 0 ? money(sumBy(g.schedule, 'principal')) : '—') + '</td>' +
+    '<td>' + (generalAmount > 0 ? money(g.totalInterest) : '—') + '</td><td>$0</td></tr>';
 }
 
-// 銀行級現金流逐月攤還算式
-function runBankAmortization(P, totalMonths, graceMonths, rateFunc) {
-    let currentP = P;
-    let totalInterest = 0;
-    let currentPMT = 0;
+/* ---------- 不使用青安：一般房貸 ---------- */
+function calculateGeneral() {
+  const amountWan = Math.max(0, num('genAmount'));
+  const ratePct = Math.max(0, num('genRate'));
+  let termYears = Math.round(num('genTerm'));
+  let graceYears = Math.round(num('genGrace'));
+  const notes = [];
 
-    for (let m = 1; m <= totalMonths; m++) {
-        let r = rateFunc(m);
-        let monthlyInterest = Math.round(currentP * r);
+  if (!(termYears >= 1)) { termYears = 1; notes.push('年限至少 1 年，已以 1 年試算。'); }
+  if (termYears > 50) { termYears = 50; notes.push('年限最多以 50 年試算。'); }
+  if (graceYears < 0) graceYears = 0;
+  if (graceYears >= termYears) {
+    graceYears = Math.max(0, termYears - 1);
+    notes.push('寬限期須小於貸款年限，已調整為 ' + graceYears + ' 年試算。');
+  }
+  setFieldStatus('grp_genAmount', 'hint_genAmount', amountWan > 0,
+    '欲借的總金額，單位萬元', '請輸入貸款金額。');
+  setFieldStatus('grp_genRate', 'hint_genRate', true,
+    '自由輸入，例如 2.5 代表年利率 2.5%', '');
+  setFieldStatus('grp_genTerm', 'hint_genTerm', true, '自由輸入，1～50 年', '');
+  setFieldStatus('grp_genGrace', 'hint_genGrace', true,
+    '0 代表不使用寬限期；寬限期內只繳利息', '');
 
-        if (m <= graceMonths) {
-            totalInterest += monthlyInterest;
-        } else {
-            let remMonths = totalMonths - m + 1;
-            if (m === graceMonths + 1 || m === 37 || m === 49) {
-                currentPMT = Math.round(calcPMT(currentP, r, remMonths));
-            }
+  const totalMonths = termYears * 12;
+  const graceMonths = graceYears * 12;
+  const principal = amountWan * 10000;
+  const annualRate = ratePct / 100;
+  const r = simulateLoan(principal, totalMonths, graceMonths, () => annualRate);
 
-            if (m === totalMonths) {
-                totalInterest += monthlyInterest;
-                currentP = 0;
-            } else {
-                totalInterest += monthlyInterest;
-                let principalPaid = currentPMT - monthlyInterest;
-                currentP = Math.max(0, currentP - principalPaid);
-            }
-        }
-    }
-    return totalInterest;
+  setStatus('info',
+    '一般房貸試算：' + fmtWan(amountWan) + ' 萬，年利率 ' + ratePct + '%，' +
+    termYears + ' 年' + (graceYears > 0 ? '，寬限期 ' + graceYears + ' 年' : '，無寬限期'),
+    notes);
+
+  const graceMonthly = Math.round(principal * annualRate / 12);
+  const firstAmortizing = r.schedule.find(row => !row.inGrace);
+  renderCards([
+    ['貸款金額', fmtWan(amountWan) + ' 萬', '一般房貸，不使用青安'],
+    ['年利率', ratePct + '%', '固定利率試算'],
+    ['貸款年限', termYears + ' 年', '共 ' + totalMonths + ' 期'],
+    ['寬限期', graceYears > 0 ? graceYears + ' 年' : '無',
+      graceYears > 0 ? '前 ' + graceMonths + ' 期只繳利息' : '自第 1 期起本息平均攤還'],
+    [graceYears > 0 ? '寬限期後每月還款' : '每月還款金額',
+      firstAmortizing ? money(firstAmortizing.payment) : '—',
+      '本息平均攤還' + (graceYears > 0 ? '（第 ' + (graceMonths + 1) + ' 期起）' : '')],
+    ['寬限期每月還款（只繳息）', graceYears > 0 ? money(graceMonthly) : '未使用寬限期',
+      graceYears > 0 ? '前 ' + graceMonths + ' 期' : '不適用']
+  ]);
+
+  const totalPayment = sumBy(r.schedule, 'payment');
+  $('monthlySummary').textContent =
+    '共 ' + totalMonths + ' 期（' + termYears + ' 年）' +
+    (graceMonths > 0 ? '，前 ' + graceMonths + ' 期為寬限期（只繳息，底色標示）' : '，無寬限期') +
+    '；貸款 ' + fmtWan(amountWan) + ' 萬，年利率 ' + ratePct + '%。' +
+    '總利息 ' + money(r.totalInterest) + '，總繳款 ' + money(totalPayment) + '。';
+  $('monthlyTable').className = 'monthly';
+  $('monthlyHead').innerHTML = '<tr><th>期數</th><th>年利率</th><th>每月還款</th>' +
+    '<th>本金</th><th>利息</th><th>剩餘本金</th></tr>';
+  $('monthlyBody').innerHTML = r.schedule.map(row =>
+    '<tr' + (row.inGrace ? ' class="grace-row"' : '') + '>' +
+    '<td>第 ' + row.month + ' 期<br><small>第 ' + Math.ceil(row.month / 12) + ' 年</small></td>' +
+    '<td>' + ratePct + '%</td>' +
+    '<td class="total">' + money(row.payment) + '</td>' +
+    '<td>' + money(row.principal) + '</td><td>' + money(row.interest) + '</td>' +
+    '<td>' + money(row.balance) + '</td></tr>'
+  ).join('');
+  $('monthlyFoot').innerHTML = '<tr><td>合計</td><td>—</td>' +
+    '<td>' + money(totalPayment) + '</td>' +
+    '<td>' + money(sumBy(r.schedule, 'principal')) + '</td>' +
+    '<td>' + money(r.totalInterest) + '</td><td>$0</td></tr>';
 }
 
-function evaluateAndCalculate() {
-    const age = parseInt(document.getElementById('age').value) || 0;
-    const income = parseFloat(document.getElementById('income').value) || 0;
-    const property = document.querySelector('input[name="property"]:checked').value;
-    const usedBefore = document.querySelector('input[name="usedBefore"]:checked').value;
-    const location = document.getElementById('location').value;
-    const housePrice = parseFloat(document.getElementById('housePrice').value) || 0;
-    const familyStatus = document.querySelector('input[name="familyStatus"]:checked').value;
-    const inputLoan = parseFloat(document.getElementById('loanAmount').value) || 0;
-    let inputTerm = parseInt(document.getElementById('loanTerm').value) || 30;
-    const graceYears = parseInt(document.getElementById('gracePeriod').value) || 0;
-    
-    // 取得自訂比較利率
-    const customCompareRateVal = parseFloat(document.getElementById('compareRate').value) || 2.185;
-    const rComm = (customCompareRateVal / 100) / 12;
-
-    let isPassAll = true;
-    let failReasons = [];
-
-    const passAge = age < 50;
-    setFieldStatus('grp_age', 'hint_age', passAge, "規定未滿 50 歲，且「年齡 ＋ 貸款年限 ≤ 80」", "申貸人年齡需未滿 50 歲！");
-    if (!passAge) { isPassAll = false; failReasons.push("申貸時年齡需未滿 50 歲。"); }
-
-    const maxAllowedTermByAge = 80 - age;
-    const passTerm = maxAllowedTermByAge >= 10;
-    setFieldStatus('grp_loanTerm', 'hint_loanTerm', passTerm, `依年齡計算最長可貸 ${Math.min(40, maxAllowedTermByAge)} 年`, `年齡(${age})加計年限超過80上限！`);
-    if (!passTerm) { isPassAll = false; failReasons.push("年齡加計貸款年限不得超過 80。"); }
-
-    const passIncome = income <= 200;
-    setFieldStatus('grp_income', 'hint_income', passIncome, "排富條款：個人年所得需在 200 萬元以下", "個人年收入超過 200 萬排富門檻！");
-    if (!passIncome) { isPassAll = false; failReasons.push("個人年收入超過 200 萬元排富門檻。"); }
-
-    const passProperty = property === 'none';
-    setFieldStatus('grp_property', 'hint_property', passProperty, "需完全無自有住宅", "借款人及配偶、子女名下不可有房產！");
-    if (!passProperty) { isPassAll = false; failReasons.push("本人、配偶及未成年子女名下須完全無自有住宅。"); }
-
-    const passUsedBefore = usedBefore === 'no';
-    setFieldStatus('grp_usedBefore', 'hint_usedBefore', passUsedBefore, "青安 3.0 每人一生限用一次", "青安貸款規定一生只能申請一次！");
-    if (!passUsedBefore) { isPassAll = false; failReasons.push("青安 3.0 嚴格規範每人一生僅能申請一次。"); }
-
-    let maxPriceCap = location === 'taipei' ? 3500 : (location === 'newtaipei_hsinchu' ? 2500 : 2000);
-    const passHousePrice = housePrice <= maxPriceCap;
-    setFieldStatus('grp_housePrice', 'hint_housePrice', passHousePrice, `該區域總價上限為 ${maxPriceCap} 萬元`, `房屋總價(${housePrice}萬)超過該區上限(${maxPriceCap}萬)！`);
-    if (!passHousePrice) { isPassAll = false; failReasons.push(`成交與鑑價總價超過該區域上限（${maxPriceCap} 萬元）。`); }
-
-    let familyCap = 1000;
-    let familyName = "一般身分";
-    if (familyStatus === 'newlywed') { familyCap = 1200; familyName = "新婚家庭"; }
-    else if (familyStatus === 'children') { familyCap = 1500; familyName = "育有未成年子女"; }
-
-    const maxLtvAmount = housePrice * 0.8;
-    const passLoanAmount = inputLoan <= familyCap && inputLoan <= maxLtvAmount;
-
-    setFieldStatus('grp_loanAmount', 'hint_loanAmount', passLoanAmount, 
-        `✓ 符合：目前身分（${familyName}）額度上限為 ${familyCap} 萬（8成上限 ${maxLtvAmount} 萬）`, 
-        `金額超標！${familyName}上限為 ${familyCap} 萬（且不可超過8成 ${maxLtvAmount} 萬）`);
-    if (!passLoanAmount) {
-        if (inputLoan > familyCap) failReasons.push(`申請貸款金額超過${familyName}上限（${familyCap} 萬元）。`);
-        if (inputLoan > maxLtvAmount) failReasons.push(`申請貸款金額超過房屋總價 8 成（${maxLtvAmount} 萬元）。`);
-    }
-
-    const resultContainer = document.getElementById('resultContainer');
-    const statusCard = document.getElementById('statusCard');
-    const statusTitle = document.getElementById('statusTitle');
-    const statusReasons = document.getElementById('statusReasons');
-    const calcSection = document.getElementById('calculationSection');
-
-    resultContainer.style.display = 'block';
-    statusReasons.innerHTML = '';
-
-    if (isPassAll && passLoanAmount) {
-        statusCard.className = 'result-status-card status-pass';
-        statusTitle.innerHTML = '✓ 符合青安 3.0 申辦資格';
-        calcSection.style.display = 'block';
-    } else {
-        statusCard.className = 'result-status-card status-fail';
-        statusTitle.innerHTML = '✕ 未符合青安 3.0 申辦資格（請檢視紅色標示欄位）';
-        failReasons.forEach(msg => {
-            const li = document.createElement('li');
-            li.textContent = msg;
-            statusReasons.appendChild(li);
-        });
-        calcSection.style.display = 'none';
-        return;
-    }
-
-    const actualLoanAmount = Math.min(inputLoan, familyCap, maxLtvAmount);
-    const finalTerm = Math.min(inputTerm, maxAllowedTermByAge, 40);
-
-    document.getElementById('finalLoanVal').textContent = `${actualLoanAmount} 萬`;
-    document.getElementById('loanCapNote').textContent = `${familyName}上限 ${familyCap} 萬`;
-    document.getElementById('finalTermVal').textContent = `${finalTerm} 年`;
-    document.getElementById('termNote').textContent = maxAllowedTermByAge < inputTerm ? `受限於年齡+年限≤80` : `滿足年限要求`;
-
-    const P = actualLoanAmount * 10000;
-    const totalMonths = finalTerm * 12;
-    const graceMonths = Math.min(graceYears * 12, totalMonths - 12);
-
-    const r1 = 0.01775 / 12;
-    const r2 = 0.01900 / 12;
-    const r3 = 0.02025 / 12;
-
-    const g1 = Math.round(P * r1);
-    const g2 = Math.round(P * r2);
-    const g3 = Math.round(P * r3);
-
-    document.getElementById('graceMonthlyVal').textContent = graceMonths > 0 ? `$${g1.toLocaleString()}` : "未申請寬限期";
-    document.getElementById('p1Grace').textContent = graceMonths >= 12 ? `$${g1.toLocaleString()}` : "無（已進入攤還）";
-    document.getElementById('p2Grace').textContent = graceMonths >= 37 ? `$${g2.toLocaleString()}` : "無（已進入攤還）";
-    document.getElementById('p3Grace').textContent = graceMonths >= 49 ? `$${g3.toLocaleString()}` : "無（已進入攤還）";
-
-    let pmt1 = 0, pmt2 = 0, pmt3 = 0;
-    const amortMonths = totalMonths - graceMonths;
-
-    if (graceMonths >= 48) {
-        pmt1 = 0; pmt2 = 0;
-        pmt3 = Math.round(calcPMT(P, r3, amortMonths));
-    } else if (graceMonths >= 36) {
-        pmt1 = 0;
-        pmt2 = Math.round(calcPMT(P, r2, amortMonths));
-        let remP = P;
-        for (let m = 1; m <= 12; m++) remP -= (pmt2 - Math.round(remP * r2));
-        pmt3 = Math.round(calcPMT(remP, r3, amortMonths - 12));
-    } else {
-        pmt1 = Math.round(calcPMT(P, r1, amortMonths));
-        let remP = P;
-        let m1 = 36 - graceMonths;
-        for (let m = 1; m <= m1; m++) remP -= (pmt1 - Math.round(remP * r1));
-        pmt2 = Math.round(calcPMT(remP, r2, amortMonths - m1));
-        for (let m = 1; m <= 12; m++) remP -= (pmt2 - Math.round(remP * r2));
-        pmt3 = Math.round(calcPMT(remP, r3, amortMonths - m1 - 12));
-    }
-
-    document.getElementById('p1Monthly').textContent = pmt1 > 0 ? `$${pmt1.toLocaleString()}` : "仍在寬限期";
-    document.getElementById('p2Monthly').textContent = pmt2 > 0 ? `$${pmt2.toLocaleString()}` : "仍在寬限期";
-    document.getElementById('p3Monthly').textContent = `$${pmt3.toLocaleString()}`;
-
-    const qinganTotalInterest = runBankAmortization(P, totalMonths, graceMonths, (m) => {
-        if (m <= 36) return r1;
-        if (m <= 48) return r2;
-        return r3;
-    });
-
-    const commTotalInterest = runBankAmortization(P, totalMonths, graceMonths, () => rComm);
-    const savedInterest = commTotalInterest - qinganTotalInterest;
-    const sub3YrSaved = Math.round(P * Math.max(0, rComm - r1) * Math.min(36, totalMonths));
-
-    const isSavingsPositive = savedInterest >= 0;
-    
-    document.getElementById('savingsBox').style.borderColor = isSavingsPositive ? 'var(--success)' : '#f59e0b';
-    document.getElementById('savingsBox').style.backgroundColor = isSavingsPositive ? 'var(--success-bg)' : '#fffbeb';
-
-    document.getElementById('savingsBox').innerHTML = `
-        <div style="font-size: 1.05rem; margin-bottom: 6px; font-weight: 700;">
-            ✦ 相較於一般商業房貸（${customCompareRateVal}%）：
-        </div>
-        <div style="font-size: 1rem; margin-bottom: 4px;">
-            前 3 年補貼期預估可節省利息：<strong style="font-size: 1.25rem; color: ${isSavingsPositive ? 'var(--success)' : '#d97706'};">$${sub3YrSaved.toLocaleString()}</strong> 元
-        </div>
-        <div style="font-size: 0.9rem; color: #475569;">
-            全期 ${finalTerm} 年累計${isSavingsPositive ? '省下總利息約' : '利息差距約'}：<strong>$${Math.abs(savedInterest).toLocaleString()}</strong> 元 ${isSavingsPositive ? '' : '（青安較不划算）'}
-        </div>
-    `;
-}
-
-
-// 使用頁面內自訂警示，不依賴手機瀏覽器是否允許 window.alert。
-(function installMobileValidation() {
-    const modal = document.getElementById('validationModal');
-    const modalMessage = document.getElementById('validationModalMessage');
-    const closeButton = document.getElementById('validationModalClose');
-    const lastShown = { age: '', income: '' };
-
-    function closeModal() { modal.classList.remove('is-visible'); }
-    closeButton.addEventListener('click', closeModal);
-    modal.addEventListener('click', function (event) { if (event.target === modal) closeModal(); });
-
-    function checkField(id, showPopup) {
-        const input = document.getElementById(id);
-        const live = document.getElementById('live_' + id);
-        const raw = input.value.trim();
-        const value = raw === '' ? NaN : Number(raw);
-        let message = '';
-        if (id === 'age') {
-            if (raw === '') message = '請輸入申貸人年齡。';
-            else if (!Number.isFinite(value) || value < 18) message = '申貸人年齡需為 18 歲以上。';
-            else if (value >= 50) message = '申貸人年齡需未滿 50 歲！目前輸入 ' + value + ' 歲，不符合申辦條件。';
-        } else {
-            if (raw === '') message = '請輸入個人綜合所得年額。';
-            else if (!Number.isFinite(value) || value < 0) message = '所得金額不可為負數。';
-            else if (value > 200) message = '個人年收入超過 200 萬元排富門檻！目前輸入 ' + value + ' 萬元，不符合申辦條件。';
-        }
-        if (message) {
-            live.textContent = '⚠ ' + message;
-            live.classList.add('is-visible');
-            if (showPopup && lastShown[id] !== raw) {
-                lastShown[id] = raw;
-                modalMessage.textContent = message;
-                modal.classList.add('is-visible');
-            }
-        } else {
-            live.textContent = '';
-            live.classList.remove('is-visible');
-            lastShown[id] = '';
-        }
-    }
-
-    ['age', 'income'].forEach(function (id) {
-        const input = document.getElementById(id);
-        input.addEventListener('input', function () {
-            evaluateAndCalculate();
-            checkField(id, true);
-        });
-        input.addEventListener('change', function () {
-            evaluateAndCalculate();
-            checkField(id, true);
-        });
-        input.addEventListener('blur', function () {
-            evaluateAndCalculate();
-            checkField(id, true);
-        });
-    });
-})();
-
-window.onload = evaluateAndCalculate;
+window.onload = setMode;
 </script>
-
-
-
-</body></html>
+</body>
+</html>
